@@ -1,10 +1,10 @@
 {
- "build_id": "9780d4351ff0",
+ "build_id": "ee32fcbafa6e",
  "date": "2026-11-30",
- "generated_at": "2026-11-30 12:00:48 +0800",
- "latest_published": "2026-11-30 11:43",
- "fresh_today": 17,
- "total": 70,
+ "generated_at": "2026-11-30 23:13:45 +0800",
+ "latest_published": "2026-11-30 23:09",
+ "fresh_today": 41,
+ "total": 72,
  "stale": false,
  "per_source": {
   "stcn": 11,
@@ -14,5 +14,5 @@
   "ft": 12,
   "economist": 12
  },
- "checked_at": "2026-11-30 12:00:48 +0800"
+ "checked_at": "2026-11-30 23:13:46 +0800"
 }
