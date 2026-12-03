@@ -1,6 +1,6 @@
 
 // 每次构建 BUILD 都变，浏览器据此发现 SW 更新。
-const BUILD = '3cd27d986e10';
+const BUILD = '71dd1d50593b';
 const CACHE = 'fd-static-' + BUILD;
 const ASSETS = ['./manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
@@ -39,7 +39,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  const isDoc = req.mode === 'navigate' || /\.(html|json|webmanifest)$/.test(url.pathname);
+  // 文档只认网络，失败给离线页，绝不假装成功（这是“看到旧内容”的病根）
+  const isDoc = req.mode === 'navigate' || /\.(html|webmanifest)$/.test(url.pathname);
   if (isDoc) {
     e.respondWith(
       fetch(req, { cache: 'no-store' }).catch(
@@ -49,14 +50,33 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // 静态资源（图标等）走缓存优先，它们不会变旧
+  // 图标不会变旧，缓存优先
+  if (/\/icons\//.test(url.pathname)) {
+    e.respondWith(
+      caches.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => Response.error()))
+    );
+    return;
+  }
+
+  // 其余（正文 JSON 等）：网络优先，失败退回缓存，再失败给真正的错误。
+  // 以前 .json 被当成文档处理，断网时返回的是 HTML，前端 JSON.parse 直接炸，
+  // 表现为“点了没反应/加载失败”，而且完全没有重试余地。
   e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
+    fetch(req).then(res => {
       if (res && res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
       }
       return res;
-    }).catch(() => Response.error()))
+    }).catch(() => caches.match(req).then(hit => hit || new Response('{}', {
+      status: 504,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    })))
   );
 });
