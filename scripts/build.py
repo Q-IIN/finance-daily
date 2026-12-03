@@ -207,17 +207,30 @@ JS = r"""
       }
     });
   });
-  // ---- 正文按需加载：整天的全文只在第一次点“展开全文”时取一次，
-  //      之后同一天所有文章都能瞬间展开，不再重复走网络。 ----
-  var DAY='__DAY__', BASE='__BASE__', _day=null, _loading=null;
-  function loadDay(){
-    if(_day) return Promise.resolve(_day);
-    if(_loading) return _loading;
-    _loading=fetch(BASE+'data/'+DAY+'.json',{cache:'no-store'})
-      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-      .then(function(j){ _day=j; _loading=null; return j; })
-      .catch(function(e){ _loading=null; throw e; });
-    return _loading;
+  // ---- 正文按需加载 ----
+  // 每篇文章的全文是独立小文件（约 3KB），不再拉当天 229KB 的整包。
+  // 手机上取整包很容易因为网络抖动整次失败，小文件 + 重试才稳。
+  var DAY='__DAY__', BASE='__BASE__', _cache={};
+  function getJSON(url,tries){
+    tries=tries||0;
+    return fetch(url)
+      .then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json();
+      })
+      .catch(function(err){
+        if(tries>=2) throw err;
+        return new Promise(function(res){ setTimeout(res, 500*(tries+1)); })
+          .then(function(){ return getJSON(url,tries+1); });
+      });
+  }
+  function loadFull(i){
+    if(_cache[i]) return Promise.resolve(_cache[i]);
+    return getJSON(BASE+'full/'+DAY+'/'+i+'.json')
+      .then(function(j){
+        if(!j||typeof j.c!=='string'||!j.c) throw new Error('empty');
+        _cache[i]=j.c; return j.c;
+      });
   }
   function fill(body,text){
     body.innerHTML='';
@@ -246,21 +259,30 @@ JS = r"""
       return;
     }
     m.style.borderColor=''; m.style.color=''; m.textContent='加载中…';
-    loadDay().then(function(j){
-      var a=(j.articles||[])[i];
-      if(!a||!a.content) throw new Error('no content');
+    loadFull(i).then(function(text){
       card._sum=body.innerHTML;     // 先把摘要存下来，收起时还原
-      fill(body,a.content);
+      fill(body,text);
       card._full=body.innerHTML;    // 全文也存一份，二次展开不再请求
       card.classList.add('open');
       m.textContent='收起全文';
-      card.dataset.text=(a.title+' '+a.content).toLowerCase();
+      var t=card.querySelector('h4');
+      card.dataset.text=((t?t.textContent:'')+' '+text).toLowerCase();
     }).catch(function(err){
-      m.textContent='加载失败，点此重试';
       m.style.borderColor='rgba(224,74,74,.6)';
       m.style.color='#e04a4a';
-      m.dataset.err=(err&&err.message)||'';
+      m.textContent='正文没取到，点此重试';
+      // 兜底：至少让用户能跳到原文，别彻底堵死
+      var link=card.querySelector('h4 a');
+      if(link&&!card.querySelector('.fallback')){
+        var fb=document.createElement('a');
+        fb.className='fallback';
+        fb.href=link.href; fb.target='_blank'; fb.rel='noopener';
+        fb.textContent='→ 直接看原文';
+        fb.style.cssText='display:inline-block;margin-left:10px;font-size:12.5px;color:var(--fg3)';
+        m.parentNode.insertBefore(fb, m.nextSibling);
+      }
       if(!navigator.onLine) m.textContent='没有网络，点此重试';
+      card.dataset.err=(err&&err.message)||'';
     });
   });
 })();
@@ -546,7 +568,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  const isDoc = req.mode === 'navigate' || /\.(html|json|webmanifest)$/.test(url.pathname);
+  // 文档只认网络，失败给离线页，绝不假装成功（这是“看到旧内容”的病根）
+  const isDoc = req.mode === 'navigate' || /\.(html|webmanifest)$/.test(url.pathname);
   if (isDoc) {
     e.respondWith(
       fetch(req, { cache: 'no-store' }).catch(
@@ -556,15 +579,34 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // 静态资源（图标等）走缓存优先，它们不会变旧
+  // 图标不会变旧，缓存优先
+  if (/\/icons\//.test(url.pathname)) {
+    e.respondWith(
+      caches.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => Response.error()))
+    );
+    return;
+  }
+
+  // 其余（正文 JSON 等）：网络优先，失败退回缓存，再失败给真正的错误。
+  // 以前 .json 被当成文档处理，断网时返回的是 HTML，前端 JSON.parse 直接炸，
+  // 表现为“点了没反应/加载失败”，而且完全没有重试余地。
   e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
+    fetch(req).then(res => {
       if (res && res.ok) {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
       }
       return res;
-    }).catch(() => Response.error()))
+    }).catch(() => caches.match(req).then(hit => hit || new Response('{}', {
+      status: 504,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    })))
   );
 });
 """
@@ -603,6 +645,25 @@ UPDATE_JS = r"""
   var btn = document.getElementById('fd-reload');
   if (btn) btn.addEventListener('click', hardReload);
 
+  // 页面上的日期和服务端给的日期对不上，就明说，别让人以为是最新的
+  function staleCheck(j){
+    try{
+      if (document.getElementById('fd-stale')) return;
+      var tz = 'Asia/Shanghai';
+      var today = new Date().toLocaleDateString('sv-SE', { timeZone: tz });
+      var hh = parseInt(new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour12: false }), 10);
+      if (!j.date || j.date >= today || hh < 9) return;
+      var d = document.createElement('div');
+      d.id = 'fd-stale';
+      d.style.cssText = 'margin:14px 0 0;padding:11px 14px;border-radius:12px;'
+        + 'background:rgba(224,74,74,.12);border:1px solid rgba(224,74,74,.45);'
+        + 'color:#e04a4a;font-size:13px;line-height:1.6';
+      d.textContent = '这份是 ' + j.date + ' 的数据，今天（' + today + '）的还没生成。采集任务可能已经停了。';
+      var hd = document.querySelector('header');
+      if (hd && hd.parentNode) hd.parentNode.insertBefore(d, hd.nextSibling);
+    }catch(e){}
+  }
+
   var busy = false;
   function check(){
     if (busy) return;
@@ -610,7 +671,9 @@ UPDATE_JS = r"""
     fetch(BASE + 'health.json?ts=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if (!j || !j.build_id || j.build_id === BID) return;
+        if (!j) return;
+        staleCheck(j);
+        if (!j.build_id || j.build_id === BID) return;
         // 页面比服务端旧：先自动带版本参数重载一次，多数情况直接就拿到新版了
         if (!tried) {
           var u = new URL(location.href);
@@ -684,6 +747,13 @@ def prune(data_dir, out_dir):
                 except OSError:
                     pass
 
+    full_root = os.path.join(out_dir, "full")
+    if os.path.isdir(full_root):
+        for name in os.listdir(full_root):
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", name) and name < cutoff:
+                shutil.rmtree(os.path.join(full_root, name), ignore_errors=True)
+                removed.append(f"full/{name}/")
+
     if removed:
         print(f"· 清理冗余 {len(removed)} 项：{', '.join(removed[:6])}"
               + (" …" if len(removed) > 6 else ""))
@@ -748,6 +818,19 @@ def main():
 
     dates = [x["date"] for x in payloads]
     changed = 0
+
+    # ---- 每篇全文独立成一个小文件（约 3KB）----
+    # 点“展开全文”只拉这一篇，不再拉当天 229KB 的整包。
+    # 手机上大包一次抖动就整次失败，小包重试的成本几乎为零。
+    full_root = os.path.join(args.out, "full")
+    for p in payloads:
+        day_dir = os.path.join(full_root, p["date"])
+        if p["date"] != latest["date"] and os.path.isdir(day_dir):
+            continue      # 往期内容定稿后不再变动，生成过一次就不再碰
+        os.makedirs(day_dir, exist_ok=True)
+        for i, a in enumerate(p["articles"]):
+            write_if_changed(os.path.join(day_dir, f"{i}.json"),
+                             json.dumps({"c": a.get("content") or ""}, ensure_ascii=False))
 
     # 每日独立页（内容没变就不重写，避免每次构建把全部历史页刷一遍）
     for p in payloads:
