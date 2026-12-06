@@ -1,26 +1,26 @@
 {
  "date": "2026-12-06",
- "generated_at": "2026-12-06 21:43:29 +0800",
+ "generated_at": "2026-12-06 22:07:35 +0800",
  "timezone": "Asia/Shanghai",
  "total": 72,
  "per_source": {
   "yicai": 16,
   "stcn": 16,
   "cs": 15,
-  "ft": 10,
-  "economist": 9,
+  "ft": 11,
+  "economist": 8,
   "reuters": 6
  },
  "per_source_names": {
   "第一财经": 16,
   "证券时报": 16,
   "中国证券报": 15,
-  "FT 金融时报": 10,
-  "The Economist 经济学人": 9,
+  "FT 金融时报": 11,
+  "The Economist 经济学人": 8,
   "Reuters 路透": 6
  },
- "latest_published": "2026-12-06 21:32",
- "fresh_today": 39,
+ "latest_published": "2026-12-06 21:57",
+ "fresh_today": 40,
  "articles": [
   {
    "source_id": "yicai",
@@ -36,21 +36,6 @@
    "category": "macro",
    "category_label": "宏观与政策",
    "id": "12aba973f565386a"
-  },
-  {
-   "source_id": "yicai",
-   "source": "第一财经",
-   "lang": "zh",
-   "channel": "新闻",
-   "title": "壹快评｜“养虾子的能有什么贡献”，谬论根子在“数字出官，官出数字”",
-   "url": "https://www.yicai.com/news/103469786.html",
-   "published": "2026-12-06 19:50",
-   "content": "近日，央视《每周质量报告》曝光湖北荆州公安县一起污染事件。当地青吉工业园区企业，借雨水管网偷排富含甲苯的工业废水，导致承担沿线农业灌溉和排涝功能的丹水河变成“黑水河”，鱼虾死亡，秧苗受损。村民多次投诉无果，有干部甚至对村民直言，“你们养虾子的对国家能有什么贡献？还是工业园对县里贡献大”。这句谬论，堪称“数字出官，官出数字”思维的活样本，比荼毒鱼虾秧苗的污水更令百姓心寒。\n说出这番话，是因为头脑中藏着一个畸形的账本。这个账本只有“收入”，没有“支出”。而“收入”只盯着产值、税收、GDP等经济指标，百姓生计、生态环境、粮食安全等“不直接产生GDP的东西”，都不算数。河水变黑、鱼虾死亡、秧苗烂在地里、地下水被抽干，一律不入账。换句话说，只要能换来经济指标上的增长，付出什么代价都无所谓，代价由谁埋单更不在考虑之列。有了这种畸形账本，自然为漠视群众诉求、放松监管埋下伏笔。\n畸形的账本，源于扭曲的考核指挥棒。经济上不去，开会没底气，提拔没指望；河水清不清，只要不被曝光，就不是问题。看得见的硬指标压着看不见的软约束，年复一年，干部就学会了按指挥棒的方向使劲：招商层层加码，治污能拖就拖，群众投诉能推就推。“数字出官、官出数字”不再是口号，而成了一套稳定的行为方式。那句“养虾子的能有什么贡献”，表面上说的是“对国家发展”没贡献，实际上是指“对官员升迁”没帮助。\n但这套记账算账的办法，早该抛弃了。产值、税收、GDP增长是政绩，老百姓的生计、生态环境健康、经济可持续更是政绩。农民养虾，是稳定家庭收入、盘活乡村产业、维系乡土生态的营生。千千万万农民的种养收入，合起来就是地方民生经济的底盘，也是广大农村平安稳定的根本——这还不算“为国家做贡献”？政绩评价既要看经济增长，更要看民生幸福；既要算眼前的小账，更要算长远的大账；既要看立竿见影的显绩，更要看打基础、利长远的潜绩。只有这样的尺子，才能量出数字的意义。\n“养虾子不算贡献，搞工业才贡献大，哪怕后者造成严重污染”，这种论调之所以扎心，是因为类似的话并不罕闻。它不是某一个人的失言，而是一种错误思维习惯的暴露。这折射出旧有思想观念和考核指挥棒的影响有多深。即便政策导向早已转向民生优先、绿色发展，部分干部的观念更新仍有落差。持续推进正确政绩观教育，打破“GDP崇拜”和“数字出官，官出数字”的思维定式，依然是基层治理里不能松懈的功课。\n目前，涉事企业相关人员已被采取刑事强制措施，多名涉嫌失职渎职的政府工作人员也已被停职调查。但比起个案处理，更重要的是思想纠偏。必须从机制上肃清“数字出官，官出数字”的干部生态逻辑，扭转重经济轻民生、重增长轻环境、重眼前轻长远的发展惯性，树立正确的政绩观。只有这样，“养虾子不算贡献”的谬论才不会再出现，高质量发展和民生幸福才有保障。",
-   "chars": 1159,
-   "fulltext": true,
-   "category": "macro",
-   "category_label": "宏观与政策",
-   "id": "4adf83c101552c82"
   },
   {
    "source_id": "stcn",
@@ -354,6 +339,21 @@
    "category": "market",
    "category_label": "市场与行情",
    "id": "2d76d1b0fbc32778"
+  },
+  {
+   "source_id": "yicai",
+   "source": "第一财经",
+   "lang": "zh",
+   "channel": "新闻",
+   "title": "11月产销承压，广汽集团连发多条公告",
+   "url": "https://www.yicai.com/news/103469851.html",
+   "published": "2026-12-06 21:57",
+   "content": "12月5日，广汽集团（601238.SH）发布多个公告，涉及11月产销数据和广汽商贸旗下子公司转让重要事项。\n11月，广汽集团汽车产量、销量分别约为14.09万辆、12.56万辆，同比下降24.85%、30.11％。今年1~11月，广汽集团累计产量、销量分别约为145.79万辆、141.05万辆，同比下降7.68%、8.05%。\n其中，“两田”销量持续下滑态势，广汽本田11月销量6343辆，同比下降84.67％；今年前11个月累计销量11.84万辆，同比下降60.66％。广汽丰田11月销量5万辆，同比下降31.97％；今年前11个月累计销量61.5万辆，同比下降10.5％。\n自主品牌销量情况较合资品牌好，广汽传祺11月销量2.26万辆，同比下降12.3％；今年前11个月累计销量28.98万辆，同比略微下降1.72％。广汽埃安11月销量突破4万辆，同比上升11.67％；今年前11个月累计销量36.97万辆，同比上涨近50％。启境11月销量3028辆，今年累计销量已过万辆。\n子品牌销量两极分化的另一边，广汽集团的利润仍是市场关注焦点。根据该公司第三季度报告，广汽集团当季度归母净利润-25.2亿元，上年同期-17.74亿元，亏损同比扩大42.09%；扣非后净利润-33.94亿元，同比扩大85.48%。\n今年前三季度，广汽集团归母净利润-69.87亿元，上年同期-43.12亿元，亏损同比扩62.04%；扣非后净利润-86.03亿元，同比扩大80.17%。\n为改善现有利润亏损情况，广汽集团全资子公司广汽商贸拟将持有的全资子公司广州广汽商贸物流有限公司51%的股权以协议方式转让给中国物流集团，转让价格为21.93亿元（最终价格以经国资委备案的评估结果为准），本次交易完成后，标的公司将不再纳入公司合并报表范围。此次股权转让交易完成后预计将增加公司合并报表归母净利润约18.26亿元。\n这并不是广汽集团第一次通过旗下子公司出售股权换取利润。今年3月底，广汽集团发布公告称，子公司优湃能源拟将其持有的新疆昆仑蓝钻矿业开发有限责任公司12%的股权转让给公司控股股东广汽工业集团，标的股权转让对价约为19.2亿元。以本次资产评估转让价格估算，本次股权转让连同会计核算方式调整预计对公司2026年合并报表归母净利润合计增加约8.9亿元。",
+   "chars": 969,
+   "fulltext": true,
+   "category": "company",
+   "category_label": "公司与产业",
+   "id": "9e8981d85c545a33"
   },
   {
    "source_id": "yicai",
@@ -927,6 +927,22 @@
    "source_id": "ft",
    "source": "FT 金融时报",
    "lang": "en",
+   "channel": "Home",
+   "title": "Senate Democratic leader Schumer to step down in 2028",
+   "url": "https://www.ft.com/content/4ec5a740-74aa-4836-88b4-941e39672ed7?syn-25a6b1a6=1",
+   "published": "2026-12-06 13:22",
+   "content": "New York politician has served 45 years in Congress and will lead party during Donald Trump’s last two years as president",
+   "chars": 121,
+   "fulltext": false,
+   "paywalled": true,
+   "category": "global",
+   "category_label": "国际视野",
+   "id": "659791a42de627f8"
+  },
+  {
+   "source_id": "ft",
+   "source": "FT 金融时报",
+   "lang": "en",
    "channel": "Companies",
    "title": "China’s EV triumph hammers Germany’s once-mighty unions",
    "url": "https://www.ft.com/content/6ddd820f-3be2-463c-a0eb-6cd8c5ed07c9?syn-25a6b1a6=1",
@@ -1051,7 +1067,7 @@
    "source_id": "ft",
    "source": "FT 金融时报",
    "lang": "en",
-   "channel": "Home",
+   "channel": "Companies",
    "title": "Wall Street prepares to pull an all-nighter on stock trading",
    "url": "https://www.ft.com/content/bc842478-fa8b-45c4-b277-7ae26898cf2f?syn-25a6b1a6=1",
    "published": "2026-12-06 05:00",
@@ -1110,22 +1126,6 @@
    "category": "other",
    "category_label": "其他",
    "id": "1ed33884c0518ee3"
-  },
-  {
-   "source_id": "economist",
-   "source": "The Economist 经济学人",
-   "lang": "en",
-   "channel": "Business",
-   "title": "Leopold Aschenbrenner’s letter is wacky—and important",
-   "url": "https://www.economist.com/business/2026/12/02/leopold-aschenbrenners-letter-is-wacky-and-important",
-   "published": "2026-12-02 22:34",
-   "content": "It encapsulates the diverging views of Silicon Valley and Wall Street",
-   "chars": 69,
-   "fulltext": false,
-   "paywalled": true,
-   "category": "other",
-   "category_label": "其他",
-   "id": "a9da2a4e70821fdb"
   }
  ]
 }
