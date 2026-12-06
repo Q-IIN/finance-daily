@@ -125,6 +125,21 @@ body{scroll-padding-top:60px}
 .cat-h .n{font-size:11px;color:var(--fg3);background:var(--bg2);
   border:1px solid var(--line);padding:1px 7px;border-radius:99px}
 
+/* 机构观点（人工精选，数据在 data/highlights.json） */
+.hlsec{margin-top:26px}
+.hl{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:var(--radius);padding:14px 16px;margin-bottom:11px}
+.hl-t{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.hl-org{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;
+  background:rgba(212,165,74,.16);color:var(--gold);letter-spacing:.2px}
+.hl-date{font-size:11px;color:var(--fg3);margin-left:auto}
+.hl h4{font-size:15px;line-height:1.5;margin:0 0 9px;font-weight:650;color:var(--fg)}
+.hl-pts{margin:0;padding-left:17px}
+.hl-pts li{font-size:13.5px;line-height:1.75;color:var(--fg2);margin-bottom:5px}
+.hl-pts li:last-child{margin-bottom:0}
+.hl-link{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--gold);
+  text-decoration:none;font-weight:600}
+
 /* 卡片 */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:15px 16px;margin-bottom:11px;transition:.18s}
@@ -373,7 +388,55 @@ def render_card(a, idx):
 </article>"""
 
 
-def build_page(payload, all_dates, active="today", base="", banner="", build_id="", health=None):
+def load_highlights(data_dir):
+    """人工精选的机构观点。
+
+    这是整个站点里唯一需要手写的数据文件：自动采集只能拿到媒体稿，
+    但研报要点、策略观点这类内容得人来挑。放在 data/highlights.json，
+    prune() 只清理 YYYY-MM-DD.json，不会碰它。
+    """
+    path = os.path.join(data_dir, "highlights.json")
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, encoding="utf-8") as f:
+            items = json.load(f)
+    except Exception as exc:  # noqa: BLE001
+        print(f"· highlights.json 解析失败，本期跳过机构观点：{exc}")
+        return []
+    if not isinstance(items, list):
+        return []
+    clean = [it for it in items
+             if isinstance(it, dict) and it.get("title") and it.get("points")]
+    clean.sort(key=lambda x: x.get("date", ""), reverse=True)
+    return clean
+
+
+def render_highlights(items, keep=6):
+    """渲染置顶的机构观点板块。没有内容就整块不出现，不留空壳。"""
+    if not items:
+        return ""
+    cards = []
+    for it in items[:keep]:
+        pts = "".join(f"<li>{esc(p)}</li>" for p in (it.get("points") or [])[:5])
+        link = (f'<a class="hl-link" href="{esc(it["url"])}" target="_blank" '
+                f'rel="noopener">看原文 →</a>' if it.get("url") else "")
+        cards.append(f"""<article class="hl">
+  <div class="hl-t"><span class="hl-org">{esc(it.get('org', ''))}</span>
+    <span class="hl-date">{esc(it.get('date', ''))}</span></div>
+  <h4>{esc(it['title'])}</h4>
+  <ul class="hl-pts">{pts}</ul>
+  {link}
+</article>""")
+    return f"""<section class="hlsec">
+  <div class="cat-h"><span class="ic">◎</span>
+    <h3>机构观点</h3><span class="n">{len(items[:keep])}</span></div>
+  {''.join(cards)}
+</section>"""
+
+
+def build_page(payload, all_dates, active="today", base="", banner="", build_id="", health=None,
+               highlights=None):
     health = health or {}
     stale = bool(health.get("stale"))
     stale_html = ""
@@ -385,6 +448,9 @@ def build_page(payload, all_dates, active="today", base="", banner="", build_id=
             f'⚠ 本期可能不是最新：最新文章 {esc(health.get("latest_published") or "无")}，'
             f'今日新文 {health.get("fresh_today", 0)} 条。采集任务可能失败或延迟。</div>'
         )
+    # 机构观点只挂在首页：往期页是定稿归档，不该跟着首页一起变
+    hl_html = render_highlights(highlights or [])
+
     arts = payload["articles"]
     cats = []
     for a in arts:
@@ -468,6 +534,7 @@ def build_page(payload, all_dates, active="today", base="", banner="", build_id=
   <ul>{brief_html}</ul>
 </div>
 {banner}
+{hl_html}
 <div class="toolbar">
   <input id="q" class="search" type="search" placeholder="搜索标题或正文关键词…" autocomplete="off">
   <div class="chips">{chips}</div>
@@ -840,7 +907,8 @@ def main():
 
     # 首页 = 最新一期（相对路径修正：daily 页里的资源路径是 ../）
     index_html = build_page(latest, dates, banner=magazine_banner(args.data),
-                            build_id=build_id, health=health)
+                            build_id=build_id, health=health,
+                            highlights=load_highlights(args.data))
     changed += write_if_changed(os.path.join(args.out, "index.html"), index_html)
     changed += write_if_changed(os.path.join(args.out, "archive.html"),
                                 build_archive(payloads, args.out))
