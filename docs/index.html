@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build-id" content="13b48ceab126">
+<meta name="build-id" content="be83e5fe90a3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -94,16 +94,24 @@ body{scroll-padding-top:60px}
 .cat-h .n{font-size:11px;color:var(--fg3);background:var(--bg2);
   border:1px solid var(--line);padding:1px 7px;border-radius:99px}
 
-/* 机构观点（人工精选，数据在 data/highlights.json） */
+/* 机构观点（人工精选，数据在 data/highlights.json）
+   用原生 <details>：默认收起只露标题，点开看要点。不写一行 JS，
+   手机上也不会把今日新闻列表挤到两屏以外。 */
 .hlsec{margin-top:26px}
 .hl{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
-  border-radius:var(--radius);padding:14px 16px;margin-bottom:11px}
-.hl-t{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  border-radius:var(--radius);padding:12px 16px;margin-bottom:10px}
+.hl summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hl summary::-webkit-details-marker{display:none}
+.hl-t{display:flex;gap:8px;align-items:center;margin-bottom:7px}
 .hl-org{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;
   background:rgba(212,165,74,.16);color:var(--gold);letter-spacing:.2px}
 .hl-date{font-size:11px;color:var(--fg3);margin-left:auto}
-.hl h4{font-size:15px;line-height:1.5;margin:0 0 9px;font-weight:650;color:var(--fg)}
-.hl-pts{margin:0;padding-left:17px}
+.hl-tt{display:block;position:relative;padding-right:20px;
+  font-size:14.5px;line-height:1.55;font-weight:650;color:var(--fg)}
+.hl-tt::after{content:"▾";position:absolute;right:0;top:1px;color:var(--gold);
+  font-size:12px;transition:transform .2s}
+.hl[open] .hl-tt::after{transform:rotate(180deg)}
+.hl-pts{margin:11px 0 0;padding-left:17px}
 .hl-pts li{font-size:13.5px;line-height:1.75;color:var(--fg2);margin-bottom:5px}
 .hl-pts li:last-child{margin-bottom:0}
 .hl-link{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--gold);
@@ -168,7 +176,7 @@ footer a{color:var(--fg2)}
   <div class="brand"><h1>财经日报</h1><span class="en">Daily Briefing</span></div>
   <div class="meta">
     <span><b>2026-12-06</b></span>
-    <span class="live"><i></i>已更新 22:07</span>
+    <span class="live"><i></i>已更新 22:13</span>
     <span><b>72</b> 篇</span>
     <span><b>74k</b> 字</span>
     <button id="fd-reload" title="强制拉取最新" style="margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--fg2);border-radius:999px;padding:3px 10px;font-size:12px;line-height:1.6;cursor:pointer;-webkit-appearance:none">⟳ 刷新</button>
@@ -188,31 +196,39 @@ footer a{color:var(--fg2)}
 <section class="hlsec">
   <div class="cat-h"><span class="ic">◎</span>
     <h3>机构观点</h3><span class="n">4</span></div>
-  <article class="hl">
-  <div class="hl-t"><span class="hl-org">华泰证券</span>
-    <span class="hl-date">2026-12-06</span></div>
-  <h4>12月FOMC前瞻：预计加息25bp至4.00%–4.25%，鹰派信号加强</h4>
+  <details class="hl">
+  <summary>
+    <span class="hl-t"><span class="hl-org">华泰证券</span>
+      <span class="hl-date">2026-12-06</span></span>
+    <span class="hl-tt">12月FOMC前瞻：预计加息25bp至4.00%–4.25%，鹰派信号加强</span>
+  </summary>
   <ul class="hl-pts"><li>北京时间12月10日凌晨公布决议。经济基本面不弱、核心通胀粘性超预期、委员普遍更鹰，预计加息25bp至4.00%–4.25%。</li><li>新SEP预计下调增长、上调通胀，小幅上调失业率。</li><li>点阵图预计把2027年从“维持利率不变”改为“至少加息1次”。</li><li>基准情形：2027年1月下旬再加息1次，后续路径取决于AI融资与流动性风险。</li><li>反向风险：高利率下若新云厂商信用风险爆发，可能倒逼美联储转向宽松。</li></ul>
   <a class="hl-link" href="http://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849880898943/index.phtml" target="_blank" rel="noopener">看原文 →</a>
-</article><article class="hl">
-  <div class="hl-t"><span class="hl-org">华泰证券</span>
-    <span class="hl-date">2026-12-05</span></div>
-  <h4>中观景气月报：11月景气指数回落，线索趋向均衡，建议超跌反弹思路布局</h4>
+</details><details class="hl">
+  <summary>
+    <span class="hl-t"><span class="hl-org">华泰证券</span>
+      <span class="hl-date">2026-12-05</span></span>
+    <span class="hl-tt">中观景气月报：11月景气指数回落，线索趋向均衡，建议超跌反弹思路布局</span>
+  </summary>
   <ul class="hl-pts"><li>11月全行业景气指数回落，上游资源、中游材料、必选消费改善程度居前。</li><li>四条线索各有亮点：内需消费（白酒、医疗器械、白电）、出海制造（摩托车、通用自动化、光伏）、涨价链（航运港口、小金属、水泥、装修建材）、AI链（元件、半导体）。</li><li>配置思路：短期尾部风险缓解，以超跌反弹布局，同时适度保持均衡。</li><li>科技内部优先半导体、PCB、光互连，挖前期“错杀”机会；非科技关注小金属（稀土）、建材、创新药/CRO、白酒、通用自动化、电力设备。</li><li>适度降低拥挤度已高的红利方向，乳品仍可关注；主题看网络安全、物理AI、卫星。</li></ul>
   <a class="hl-link" href="https://stock.10jqka.com.cn/20261205/c682578018.shtml" target="_blank" rel="noopener">看原文 →</a>
-</article><article class="hl">
-  <div class="hl-t"><span class="hl-org">申万宏源</span>
-    <span class="hl-date">2026-12-05</span></div>
-  <h4>央行2025年度金融科技发展奖：申万系两项AI项目分获二、三等奖</h4>
+</details><details class="hl">
+  <summary>
+    <span class="hl-t"><span class="hl-org">申万宏源</span>
+      <span class="hl-date">2026-12-05</span></span>
+    <span class="hl-tt">央行2025年度金融科技发展奖：申万系两项AI项目分获二、三等奖</span>
+  </summary>
   <ul class="hl-pts"><li>“智远慧策”期货AI风险管理智能服务系统获二等奖，由申万期货、申万智富、申万宏源证券联合申报。</li><li>“大模型驱动的全链路智能投研平台”获三等奖，由申万宏源证券、申万期货联合申报。</li><li>前者融合大模型、检索增强与大数据分析，做企业洞察、行情观点辅助与智能策略生成，面向产业客户风险管理。</li><li>后者采用“分布式数据底座＋大模型智能引擎”双轮架构，把数据服务、研究分析、因子开发、回测、评估串成一条链。</li><li>该奖由央行设立、证监会联合举办，是金融业唯一的部级科技奖项；本届701个项目申报、297个获奖。</li></ul>
   <a class="hl-link" href="https://finance.sina.com.cn/roll/2026-12-05/doc-inkazwcm1734268.shtml" target="_blank" rel="noopener">看原文 →</a>
-</article><article class="hl">
-  <div class="hl-t"><span class="hl-org">国金证券</span>
-    <span class="hl-date">2026-12-03</span></div>
-  <h4>发布“国金研究—人机共研”五大AI投研产品，强调“机器执行、人负责判断”</h4>
+</details><details class="hl">
+  <summary>
+    <span class="hl-t"><span class="hl-org">国金证券</span>
+      <span class="hl-date">2026-12-03</span></span>
+    <span class="hl-tt">发布“国金研究—人机共研”五大AI投研产品，强调“机器执行、人负责判断”</span>
+  </summary>
   <ul class="hl-pts"><li>五款产品：AI产业链、AI问数、宏观门户、交运全景、产业景气度MCP。</li><li>研究所所长苏晨：AI投研是人与机器的重新分工，机器负责执行与效率，人负责判断与责任。</li><li>硬约束：每一份面向客户的输出都要“有署名、有出处、可追责”。</li><li>AI定位是“超级实习生”而非“超级专家”。AI产业链先由机器生成98条图谱（约8000个节点、1万多条关系边），再经机器生产—人工粗修—AI精修—人工复查四道工序，单条链约一个自然月。</li><li>行业现状：前十大券商已有半数推出Skill或MCP类产品，焦点正从“有没有”转向“能否被真实调用、责任能否追溯”。</li></ul>
   <a class="hl-link" href="http://finance.ce.cn/stock/gsgdbd/202612/t20261203_3319113.shtml" target="_blank" rel="noopener">看原文 →</a>
-</article>
+</details>
 </section>
 <div class="toolbar">
   <input id="q" class="search" type="search" placeholder="搜索标题或正文关键词…" autocomplete="off">
@@ -954,7 +970,7 @@ footer a{color:var(--fg2)}
 <footer>
   数据来源：第一财经 16 · 证券时报 16 · 中国证券报 15 · FT 金融时报 11 · The Economist 经济学人 8 · Reuters 路透 6<br>
   国内三家（证券时报 / 中国证券报 / 第一财经）为正文全文；Reuters、FT、经济学人经 RSS 代理获取标题与摘要，原文需订阅或访问原站。<br>
-  生成于 2026-12-06 22:07:35 +0800 · 内容版权归原媒体所有。
+  生成于 2026-12-06 22:13:24 +0800 · 内容版权归原媒体所有。
 </footer>
 </div>
 <nav class="nav">
@@ -1075,7 +1091,7 @@ footer a{color:var(--fg2)}
 </script>
 <script>
 (function(){
-  var BID = "13b48ceab126", BASE = "";
+  var BID = "be83e5fe90a3", BASE = "";
   var params = new URLSearchParams(location.search);
   // 已经带着版本参数来过一次，就不再自动跳，避免网络抖动时反复刷新
   var tried = params.get('v');

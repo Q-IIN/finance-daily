@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build-id" content="13b48ceab126">
+<meta name="build-id" content="be83e5fe90a3">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <style>
@@ -94,16 +94,24 @@ body{scroll-padding-top:60px}
 .cat-h .n{font-size:11px;color:var(--fg3);background:var(--bg2);
   border:1px solid var(--line);padding:1px 7px;border-radius:99px}
 
-/* 机构观点（人工精选，数据在 data/highlights.json） */
+/* 机构观点（人工精选，数据在 data/highlights.json）
+   用原生 <details>：默认收起只露标题，点开看要点。不写一行 JS，
+   手机上也不会把今日新闻列表挤到两屏以外。 */
 .hlsec{margin-top:26px}
 .hl{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
-  border-radius:var(--radius);padding:14px 16px;margin-bottom:11px}
-.hl-t{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  border-radius:var(--radius);padding:12px 16px;margin-bottom:10px}
+.hl summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hl summary::-webkit-details-marker{display:none}
+.hl-t{display:flex;gap:8px;align-items:center;margin-bottom:7px}
 .hl-org{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;
   background:rgba(212,165,74,.16);color:var(--gold);letter-spacing:.2px}
 .hl-date{font-size:11px;color:var(--fg3);margin-left:auto}
-.hl h4{font-size:15px;line-height:1.5;margin:0 0 9px;font-weight:650;color:var(--fg)}
-.hl-pts{margin:0;padding-left:17px}
+.hl-tt{display:block;position:relative;padding-right:20px;
+  font-size:14.5px;line-height:1.55;font-weight:650;color:var(--fg)}
+.hl-tt::after{content:"▾";position:absolute;right:0;top:1px;color:var(--gold);
+  font-size:12px;transition:transform .2s}
+.hl[open] .hl-tt::after{transform:rotate(180deg)}
+.hl-pts{margin:11px 0 0;padding-left:17px}
 .hl-pts li{font-size:13.5px;line-height:1.75;color:var(--fg2);margin-bottom:5px}
 .hl-pts li:last-child{margin-bottom:0}
 .hl-link{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--gold);
@@ -1057,7 +1065,7 @@ footer a{color:var(--fg2)}
 </script>
 <script>
 (function(){
-  var BID = "13b48ceab126", BASE = "../";
+  var BID = "be83e5fe90a3", BASE = "../";
   var params = new URLSearchParams(location.search);
   // 已经带着版本参数来过一次，就不再自动跳，避免网络抖动时反复刷新
   var tried = params.get('v');
