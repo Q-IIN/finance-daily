@@ -125,16 +125,24 @@ body{scroll-padding-top:60px}
 .cat-h .n{font-size:11px;color:var(--fg3);background:var(--bg2);
   border:1px solid var(--line);padding:1px 7px;border-radius:99px}
 
-/* 机构观点（人工精选，数据在 data/highlights.json） */
+/* 机构观点（人工精选，数据在 data/highlights.json）
+   用原生 <details>：默认收起只露标题，点开看要点。不写一行 JS，
+   手机上也不会把今日新闻列表挤到两屏以外。 */
 .hlsec{margin-top:26px}
 .hl{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
-  border-radius:var(--radius);padding:14px 16px;margin-bottom:11px}
-.hl-t{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  border-radius:var(--radius);padding:12px 16px;margin-bottom:10px}
+.hl summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hl summary::-webkit-details-marker{display:none}
+.hl-t{display:flex;gap:8px;align-items:center;margin-bottom:7px}
 .hl-org{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;
   background:rgba(212,165,74,.16);color:var(--gold);letter-spacing:.2px}
 .hl-date{font-size:11px;color:var(--fg3);margin-left:auto}
-.hl h4{font-size:15px;line-height:1.5;margin:0 0 9px;font-weight:650;color:var(--fg)}
-.hl-pts{margin:0;padding-left:17px}
+.hl-tt{display:block;position:relative;padding-right:20px;
+  font-size:14.5px;line-height:1.55;font-weight:650;color:var(--fg)}
+.hl-tt::after{content:"▾";position:absolute;right:0;top:1px;color:var(--gold);
+  font-size:12px;transition:transform .2s}
+.hl[open] .hl-tt::after{transform:rotate(180deg)}
+.hl-pts{margin:11px 0 0;padding-left:17px}
 .hl-pts li{font-size:13.5px;line-height:1.75;color:var(--fg2);margin-bottom:5px}
 .hl-pts li:last-child{margin-bottom:0}
 .hl-link{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--gold);
@@ -421,13 +429,15 @@ def render_highlights(items, keep=6):
         pts = "".join(f"<li>{esc(p)}</li>" for p in (it.get("points") or [])[:5])
         link = (f'<a class="hl-link" href="{esc(it["url"])}" target="_blank" '
                 f'rel="noopener">看原文 →</a>' if it.get("url") else "")
-        cards.append(f"""<article class="hl">
-  <div class="hl-t"><span class="hl-org">{esc(it.get('org', ''))}</span>
-    <span class="hl-date">{esc(it.get('date', ''))}</span></div>
-  <h4>{esc(it['title'])}</h4>
+        cards.append(f"""<details class="hl">
+  <summary>
+    <span class="hl-t"><span class="hl-org">{esc(it.get('org', ''))}</span>
+      <span class="hl-date">{esc(it.get('date', ''))}</span></span>
+    <span class="hl-tt">{esc(it['title'])}</span>
+  </summary>
   <ul class="hl-pts">{pts}</ul>
   {link}
-</article>""")
+</details>""")
     return f"""<section class="hlsec">
   <div class="cat-h"><span class="ic">◎</span>
     <h3>机构观点</h3><span class="n">{len(items[:keep])}</span></div>
