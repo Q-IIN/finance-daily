@@ -1,8 +1,8 @@
 {
- "build_id": "9d2173321d84",
+ "build_id": "0988b14ec528",
  "date": "2026-12-09",
- "generated_at": "2026-12-09 08:16:51 +0800",
- "latest_published": "2026-12-09 08:05",
+ "generated_at": "2026-12-09 08:19:12 +0800",
+ "latest_published": "2026-12-09 08:16",
  "fresh_today": 18,
  "total": 72,
  "stale": false,
@@ -14,5 +14,5 @@
   "reuters": 6,
   "ft": 10
  },
- "checked_at": "2026-12-09 08:16:51 +0800"
+ "checked_at": "2026-12-09 08:19:12 +0800"
 }
