@@ -1,6 +1,6 @@
 {
  "date": "2026-12-13",
- "generated_at": "2026-12-13 00:40:53 +0800",
+ "generated_at": "2026-12-13 08:12:35 +0800",
  "timezone": "Asia/Shanghai",
  "total": 70,
  "per_source": {
@@ -19,7 +19,7 @@
   "FT 金融时报": 12,
   "The Economist 经济学人": 12
  },
- "latest_published": "2026-12-12 22:09",
+ "latest_published": "2026-12-12 23:24",
  "fresh_today": 0,
  "articles": [
   {
@@ -587,22 +587,6 @@
    "id": "cf7211e83f2021fc"
   },
   {
-   "source_id": "ft",
-   "source": "FT 金融时报",
-   "lang": "en",
-   "channel": "Home",
-   "title": "Anthropic’s first major investor says AI labs are ‘walking off the cliff’",
-   "url": "https://www.ft.com/content/d7447077-db41-4790-8a3f-ba792c1fad45?syn-25a6b1a6=1",
-   "published": "2026-12-12 05:00",
-   "content": "Jaan Tallinn, billionaire co-founder of Skype and early DeepMind investor, accuses AI companies of putting profits over safety",
-   "chars": 126,
-   "fulltext": false,
-   "paywalled": true,
-   "category": "company",
-   "category_label": "公司与产业",
-   "id": "61b81865c895c72b"
-  },
-  {
    "source_id": "economist",
    "source": "The Economist 经济学人",
    "lang": "en",
@@ -786,6 +770,22 @@
    "id": "ee0a9d95150ecae7"
   },
   {
+   "source_id": "ft",
+   "source": "FT 金融时报",
+   "lang": "en",
+   "channel": "Home",
+   "title": "Trump accuses Zelenskyy of obstructing peace efforts in tense call",
+   "url": "https://www.ft.com/content/2c8f0854-29f2-4970-a6c3-2870a58c8722?syn-25a6b1a6=1",
+   "published": "2026-12-12 20:40",
+   "content": "US president urges Ukrainian counterpart to travel to Moscow for direct negotiations with Vladimir Putin in 50-minute call between the leaders",
+   "chars": 142,
+   "fulltext": false,
+   "paywalled": true,
+   "category": "global",
+   "category_label": "国际视野",
+   "id": "3bae4b47baa96784"
+  },
+  {
    "source_id": "economist",
    "source": "The Economist 经济学人",
    "lang": "en",
@@ -961,49 +961,49 @@
    "source_id": "ft",
    "source": "FT 金融时报",
    "lang": "en",
-   "channel": "Companies",
-   "title": "UK Atomic Energy Authority hit by cyber incident",
-   "url": "https://www.ft.com/content/e989ebf2-345b-4849-97f2-9a3574c38ccc?syn-25a6b1a6=1",
-   "published": "2026-12-12 12:35",
-   "content": "The organisation spearheading British nuclear fusion efforts is the latest victim of suspected attack",
-   "chars": 101,
+   "channel": "Home",
+   "title": "Vance declares end of globalism as he hones populist pitch",
+   "url": "https://www.ft.com/content/ef91c505-17dc-4c0a-8553-7d03a43ea5d3?syn-25a6b1a6=1",
+   "published": "2026-12-12 23:24",
+   "content": "Vice-president tells business executives they face socialist ‘retribution’ if workers do not share in economic success",
+   "chars": 118,
    "fulltext": false,
    "paywalled": true,
    "category": "other",
    "category_label": "其他",
-   "id": "068824c763b38aea"
+   "id": "c442f8186a3a6035"
   },
   {
    "source_id": "ft",
    "source": "FT 金融时报",
    "lang": "en",
-   "channel": "Home",
-   "title": "11 dead and over 1,000 injured in Serbian arms factory explosions",
+   "channel": "Companies",
+   "title": "11 dead and over 1,700 injured in Serbian arms factory explosions",
    "url": "https://www.ft.com/content/6ef8e7a7-37ca-4677-ae57-76dec6e21fd8?syn-25a6b1a6=1",
-   "published": "2026-12-12 12:09",
+   "published": "2026-12-12 19:31",
    "content": "Authorities are investigating potential sabotage as incident devastates small town south-west of Belgrade",
    "chars": 105,
    "fulltext": false,
    "paywalled": true,
    "category": "other",
    "category_label": "其他",
-   "id": "9f9af039bfc0df2c"
+   "id": "2f2827af3b4e84ec"
   },
   {
    "source_id": "ft",
    "source": "FT 金融时报",
    "lang": "en",
    "channel": "Companies",
-   "title": "Hundreds injured as Serbian arms factory rocked by explosions",
-   "url": "https://www.ft.com/content/6ef8e7a7-37ca-4677-ae57-76dec6e21fd8?syn-25a6b1a6=1",
-   "published": "2026-12-12 12:09",
-   "content": "Authorities are not ruling out sabotage as incident devastates small town south-west of Belgrade",
-   "chars": 96,
+   "title": "UK Atomic Energy Authority hit by cyber incident",
+   "url": "https://www.ft.com/content/e989ebf2-345b-4849-97f2-9a3574c38ccc?syn-25a6b1a6=1",
+   "published": "2026-12-12 12:35",
+   "content": "The organisation spearheading British nuclear fusion efforts is the latest victim of a suspected attack",
+   "chars": 103,
    "fulltext": false,
    "paywalled": true,
    "category": "other",
    "category_label": "其他",
-   "id": "704dc8746ad78c8c"
+   "id": "068824c763b38aea"
   },
   {
    "source_id": "reuters",
