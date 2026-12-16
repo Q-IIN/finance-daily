@@ -1,18 +1,18 @@
 {
- "build_id": "a2d5fc5b2401",
+ "build_id": "731ec6de5f40",
  "date": "2026-12-16",
- "generated_at": "2026-12-16 18:08:46 +0800",
- "latest_published": "2026-12-16 17:58",
- "fresh_today": 57,
+ "generated_at": "2026-12-16 21:44:50 +0800",
+ "latest_published": "2026-12-16 21:25",
+ "fresh_today": 59,
  "total": 72,
  "stale": false,
  "per_source": {
-  "stcn": 16,
   "yicai": 15,
-  "cs": 14,
-  "reuters": 6,
+  "stcn": 16,
+  "cs": 12,
   "ft": 12,
-  "economist": 9
+  "reuters": 6,
+  "economist": 11
  },
- "checked_at": "2026-12-16 18:08:47 +0800"
+ "checked_at": "2026-12-16 21:44:51 +0800"
 }
