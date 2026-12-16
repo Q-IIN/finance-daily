@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<title>财经日报 2026-12-17</title>
+<meta name="theme-color" content="#0e1116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="build-id" content="5a49a5bd9934">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<style>
+:root{
+  --bg:#0e1116; --bg2:#151a22; --card:#1a2029; --line:#262e3a;
+  --fg:#e8ecf1; --fg2:#a4b0c0; --fg3:#6c7a8c;
+  --gold:#d4a54a; --gold2:#f0c674; --accent:#4a9eff;
+  --up:#e04a4a; --down:#2fa96b;
+  --radius:14px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f5f6f8; --bg2:#ffffff; --card:#ffffff; --line:#e4e8ee;
+    --fg:#141a22; --fg2:#4d5a6b; --fg3:#8a96a6; --gold:#9a7420; --gold2:#b8892c;
+    --accent:#1a66c9; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(56px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* header */
+header{
+  position:relative;padding:calc(26px + env(safe-area-inset-top)) 0 18px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(212,165,74,.10),transparent 85%);
+}
+.brand{display:flex;align-items:baseline;gap:9px}
+.brand h1{
+  font-size:25px;margin:0;letter-spacing:-.4px;font-weight:700;
+  background:linear-gradient(96deg,var(--gold2),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand .en{font-size:10px;letter-spacing:2.2px;color:var(--fg3);text-transform:uppercase}
+.meta{margin-top:9px;font-size:12.5px;color:var(--fg3);
+  display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.meta b{color:var(--fg2);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:5px;color:var(--down);font-weight:600}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--down);
+  box-shadow:0 0 0 0 rgba(47,169,107,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,169,107,.5)}70%{box-shadow:0 0 0 7px rgba(47,169,107,0)}100%{box-shadow:0 0 0 0 rgba(47,169,107,0)}}
+
+/* 今日速览 */
+.brief{
+  margin:18px 0 4px;padding:16px 18px;border-radius:var(--radius);
+  background:var(--bg2);border:1px solid var(--line);
+  border-left:3px solid var(--gold);
+}
+.brief h2{font-size:12px;letter-spacing:1.4px;color:var(--gold);margin:0 0 10px;
+  font-weight:700;text-transform:uppercase}
+.brief ul{margin:0;padding-left:16px}
+.brief li{font-size:14px;color:var(--fg2);margin-bottom:6px;line-height:1.55}
+.brief li a{color:var(--fg2)}
+
+/* 搜索 + 筛选 */
+.toolbar{position:sticky;top:0;z-index:30;background:var(--bg);
+  padding:11px 0 9px;border-bottom:1px solid var(--line);margin-top:16px}
+body{scroll-padding-top:60px}
+.search{width:100%;padding:10px 13px;border-radius:11px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--fg);font-size:14px;outline:none;font-family:inherit}
+.search:focus{border-color:var(--gold)}
+.search::placeholder{color:var(--fg3)}
+.chips{display:flex;gap:7px;overflow-x:auto;margin-top:9px;padding-bottom:2px;
+  scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:5px 12px;border-radius:99px;border:1px solid var(--line);
+  background:var(--bg2);color:var(--fg2);font-size:12.5px;cursor:pointer;
+  white-space:nowrap;transition:.16s;font-family:inherit}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1a1206;font-weight:600}
+
+/* 分类区 */
+.cat{margin-top:26px;scroll-margin-top:96px}
+.cat-h{display:flex;align-items:center;gap:9px;margin-bottom:11px;
+  padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cat-h .ic{color:var(--gold);font-size:15px}
+.cat-h h3{font-size:15px;margin:0;font-weight:700;letter-spacing:.3px}
+.cat-h .n{font-size:11px;color:var(--fg3);background:var(--bg2);
+  border:1px solid var(--line);padding:1px 7px;border-radius:99px}
+
+/* 机构观点（人工精选，数据在 data/highlights.json）
+   用原生 <details>：默认收起只露标题，点开看要点。不写一行 JS，
+   手机上也不会把今日新闻列表挤到两屏以外。 */
+.hlsec{margin-top:26px}
+.hl{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:var(--radius);padding:12px 16px;margin-bottom:10px}
+.hl summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hl summary::-webkit-details-marker{display:none}
+.hl-t{display:flex;gap:8px;align-items:center;margin-bottom:7px}
+.hl-org{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;
+  background:rgba(212,165,74,.16);color:var(--gold);letter-spacing:.2px}
+.hl-date{font-size:11px;color:var(--fg3);margin-left:auto}
+.hl-tt{display:block;position:relative;padding-right:20px;
+  font-size:14.5px;line-height:1.55;font-weight:650;color:var(--fg)}
+.hl-tt::after{content:"▾";position:absolute;right:0;top:1px;color:var(--gold);
+  font-size:12px;transition:transform .2s}
+.hl[open] .hl-tt::after{transform:rotate(180deg)}
+.hl-pts{margin:11px 0 0;padding-left:17px}
+.hl-pts li{font-size:13.5px;line-height:1.75;color:var(--fg2);margin-bottom:5px}
+.hl-pts li:last-child{margin-bottom:0}
+.hl-link{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--gold);
+  text-decoration:none;font-weight:600}
+
+/* 卡片 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px 16px;margin-bottom:11px;transition:.18s}
+.card:active{transform:scale(.995)}
+.card-t{display:flex;gap:7px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.src{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:4px;
+  color:#fff;letter-spacing:.2px}
+.ch{font-size:11px;color:var(--fg3);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+.tm{font-size:11px;color:var(--fg3);margin-left:auto;font-variant-numeric:tabular-nums}
+.card h4{margin:0 0 9px;font-size:16.5px;line-height:1.42;font-weight:600;letter-spacing:-.2px}
+.card h4 a{color:var(--fg);text-decoration:none}
+.body{font-size:14.5px;line-height:1.78;color:var(--fg2);position:relative;
+  max-height:5.5em;overflow:hidden;transition:max-height .3s}
+.body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.4em;
+  background:linear-gradient(transparent,var(--card))}
+.card.open .body{max-height:none}
+.card.open .body::after{display:none}
+.body p{margin:0 0 .7em}
+/* 列表页只放摘要，不需要裁剪（全文是点开时按需注入的） */
+.body.plain{max-height:none;overflow:visible}
+.body.plain::after{display:none}
+.card.open .body.plain{color:var(--fg)}
+.more{margin-top:9px;font-size:12.5px;color:var(--gold);cursor:pointer;
+  display:inline-block;font-weight:600;user-select:none}
+.more[data-i]{border:1px solid rgba(212,165,74,.42);border-radius:99px;padding:3px 12px}
+.more[data-i]:active{background:rgba(212,165,74,.14)}
+.pw{display:inline-block;font-size:10.5px;color:var(--fg3);border:1px dashed var(--line);
+  padding:1px 6px;border-radius:4px;margin-left:6px}
+.sum-only{font-size:14px;color:var(--fg2);font-style:normal}
+
+/* footer */
+footer{margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--fg3);line-height:1.85}
+footer a{color:var(--fg2)}
+
+/* 底部导航 */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:rgba(14,17,22,.92);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+@media (prefers-color-scheme: light){.nav{background:rgba(255,255,255,.93)}}
+.nav a{flex:1;text-align:center;padding:9px 0 7px;font-size:10.5px;
+  color:var(--fg3);text-decoration:none;line-height:1.3}
+.nav a b{display:block;font-size:16px;font-weight:400;margin-bottom:1px}
+.nav a.on{color:var(--gold)}
+
+.empty{text-align:center;padding:60px 20px;color:var(--fg3);font-size:14px}
+@media (min-width:700px){
+  body{font-size:16.5px}
+  .card{padding:18px 20px}
+  .card h4{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><h1>财经日报</h1><span class="en">Daily Briefing</span></div>
+  <div class="meta">
+    <span><b>2026-12-17</b></span>
+    <span class="live"><i></i>已更新 04:13</span>
+    <span><b>72</b> 篇</span>
+    <span><b>67k</b> 字</span>
+    <button id="fd-reload" title="强制拉取最新" style="margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--fg2);border-radius:999px;padding:3px 10px;font-size:12px;line-height:1.6;cursor:pointer;-webkit-appearance:none">⟳ 刷新</button>
+  </div>
+</header>
+
+
+<div class="brief">
+  <h2>Today's Focus · 今日速览</h2>
+  <ul><li><b style="color:var(--fg)">宏观与政策</b> · 超长“猪周期”为何迟迟不见底？官方解释来了</li><li><b style="color:var(--fg)">市场与行情</b> · 【中证快报】12月16日中证投资资讯</li><li><b style="color:var(--fg)">公司与产业</b> · 董事长、总裁齐出手！中国太保高管今年多次购入自家公司股票</li><li><b style="color:var(--fg)">金融机构</b> · 中基协：深入推进公募基金改革，加快推进一流投资机构建设</li><li><b style="color:var(--fg)">监管与合规</b> · 收盘价首次低于1元！ST华谊提示退市风险</li><li><b style="color:var(--fg)">国际视野</b> · 欧洲将发展自主载人航天能力 拟送宇航员上太空</li><li><b style="color:var(--fg)">科技前沿</b> · 股市生态关乎经济转型能否突破表层调整</li></ul>
+</div>
+<a href="../magazine.html" style="display:flex;gap:12px;align-items:center;margin-top:12px;padding:13px 16px;border-radius:var(--radius);background:linear-gradient(120deg,rgba(138,28,28,.22),rgba(212,165,74,.10));border:1px solid var(--line);text-decoration:none">
+  <span style="font-size:20px">▦</span>
+  <span style="flex:1;font-size:13px;color:var(--fg2);line-height:1.5">《财经》杂志 <b style="color:var(--gold2)">2026年第22期 总第755期</b> 已更新 · 7 篇<br><span style="color:var(--fg3);font-size:12px">本期主打：IBM大中华区董事长陈黎明：脱钩对中美科技创新的影响</span></span>
+  <span style="color:var(--gold);font-size:12px">进入 →</span>
+</a>
+
+<div class="toolbar">
+  <input id="q" class="search" type="search" placeholder="搜索标题或正文关键词…" autocomplete="off">
+  <div class="chips"><button class="chip on" data-cat="all">全部</button><button class="chip" data-cat="macro">宏观与政策</button><button class="chip" data-cat="market">市场与行情</button><button class="chip" data-cat="company">公司与产业</button><button class="chip" data-cat="finance">金融机构</button><button class="chip" data-cat="regulation">监管与合规</button><button class="chip" data-cat="global">国际视野</button><button class="chip" data-cat="tech">科技前沿</button><button class="chip" data-cat="other">其他</button></div>
+</div>
+
+<section class="cat" id="cat-macro">
+  <div class="cat-h"><span class="ic">◈</span>
+    <h3>宏观与政策</h3><span class="n">16</span></div>
+  <article class="card" data-cat="macro" data-i="0" data-text="超长“猪周期”为何迟迟不见底？官方解释来了 已历经56个月的“猪周期”似乎还没有确定到底的迹象。农业部门5年前开始的生猪产能调控为何还未推动本轮“猪周期”结束？
+12月16日，在2026生猪产业发展大会上，农业农村部畜牧兽医局畜牧处处长关龙表示，生猪产能综合调控遇到了前所未有的挑战，主要是生猪产业进入“三期叠加”的新阶段，前期产能去化与后期价格回升之间对应的量价">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 23:17</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493981.html" target="_blank" rel="noopener">超长“猪周期”为何迟迟不见底？官方解释来了</a></h4>
+  <div class="body plain"><p>已历经56个月的“猪周期”似乎还没有确定到底的迹象。农业部门5年前开始的生猪产能调控为何还未推动本轮“猪周期”结束？ 12月16日，在2026生猪产业发展大会上，农业农村部畜牧兽医局畜牧处处长关龙表示，</p></div>
+  <span class="more" data-i="0">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="1" data-text="诱导借贷营销乱象仍在，抖音、快手等8款应用遭互金协会点名 12月16日晚间，中国互联网金融协会披露《金融产品网络营销订单和收银页面专项整改情况通报（第一期）》（下称“通报”）。重点围绕“支付工具与信贷产品区隔展示、明示产品性质及服务主体”开展核验，本次统计的平台整改情况截止时间为12月15日。
+通报显示，快手、哔哩哔哩、抖音商城、红果短剧、美团、大众点评、拼多多、苏宁易购8款">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 23:17</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493980.html" target="_blank" rel="noopener">诱导借贷营销乱象仍在，抖音、快手等8款应用遭互金协会点名</a></h4>
+  <div class="body plain"><p>12月16日晚间，中国互联网金融协会披露《金融产品网络营销订单和收银页面专项整改情况通报（第一期）》（下称“通报”）。</p></div>
+  <span class="more" data-i="1">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="2" data-text="单个主体全年最高200万元！成都拟发放词元券 “成都经信发布”微信公众号12月16日消息，成都市经信局市新经济委当日印发《成都市词元券实施方案（试行）》（以下简称“实施方案”）。实施方案自2027年1月16日生效，有效期至2028年1月15日。
+实施方案所称词元券，是由成都市经信局市新经济委统筹发放，用于兑换词元服务的补贴工具。词元券支持的对象包括合法注册、依法经">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 22:03</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/141010.html" target="_blank" rel="noopener">单个主体全年最高200万元！成都拟发放词元券</a></h4>
+  <div class="body plain"><p>“成都经信发布”微信公众号12月16日消息，成都市经信局市新经济委当日印发《成都市词元券实施方案（试行）》（以下简称“实施方案”）。实施方案自2027年1月16日生效，有效期至2028年1月15日。</p></div>
+  <span class="more" data-i="2">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="3" data-text="一财社论：统筹好发展和安全，构筑未来能源供应体系 进入12月份以来，受两轮寒潮影响，全国电力负荷迅速抬升，但目前全国各地电力供应平稳有序，燃料供应充足，电煤库存可用30天。
+在恶劣天气下，稳定的电力供应是检验国家能源体系建设成果的重要标尺，而在国际能源供应环境充满重大不确定性的情况下，仍能处乱不惊、从容应对，更反映出中国能源体系建设的成就。
+能源是工业的粮食、国民经济">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 21:19</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493899.html" target="_blank" rel="noopener">一财社论：统筹好发展和安全，构筑未来能源供应体系</a></h4>
+  <div class="body plain"><p>进入12月份以来，受两轮寒潮影响，全国电力负荷迅速抬升，但目前全国各地电力供应平稳有序，燃料供应充足，电煤库存可用30天。</p></div>
+  <span class="more" data-i="3">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="4" data-text="三大政策性银行，集体发声 近日，国家开发银行、中国进出口银行、中国农业发展银行召开会议，传达学习中央经济工作会议精神，研究贯彻落实工作。
+国开行：积极对接和支持重点领域重大项目
+国家开发银行相关会议部署——
+要全力配合积极有为的宏观政策，大力服务实体经济高质量发展。认真落实适度宽松的货币政策，增强信贷投放的稳定性，统筹做好行内政策与宏观政策的有">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">金融</span>
+    <span class="tm">12/16 21:10</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4384251.html" target="_blank" rel="noopener">三大政策性银行，集体发声</a></h4>
+  <div class="body plain"><p>近日，国家开发银行、中国进出口银行、中国农业发展银行召开会议，传达学习中央经济工作会议精神，研究贯彻落实工作。 国开行：积极对接和支持重点领域重大项目 国家开发银行相关会议部署——</p></div>
+  <span class="more" data-i="4">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="5" data-text="服务消费数据存在“空白”，统计改革加速推进 今年服务消费潜力加快释放，成为经济运行中一大亮点。
+国家统计局最新数据显示，1～11月，社会消费商品和服务零售总额同比增长2.5%，其中服务零售额增长4.9%，高于商品零售增速4.1个百分点。
+随着服务消费占比提升，服务零售额成为反映消费市场重要指标之一。目前，服务消费统计仍存在一些局限和不足。在全国层面，服务零售额仅">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 21:01</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493870.html" target="_blank" rel="noopener">服务消费数据存在“空白”，统计改革加速推进</a></h4>
+  <div class="body plain"><p>今年服务消费潜力加快释放，成为经济运行中一大亮点。 国家统计局最新数据显示，1～11月，社会消费商品和服务零售总额同比增长2.5%，其中服务零售额增长4.9%，高于商品零售增速4.1个百分点。</p></div>
+  <span class="more" data-i="5">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="6" data-text="北交所发声！全力维护市场平稳健康运行 近日，全国股转公司（北交所）党委书记、董事长鲁颂宾主持召开党委（扩大）会议，深入学习领会中央经济工作会议精神，落实国务院常务会议和全国金融系统工作会议要求，按照中国证监会党委部署，研究贯彻落实工作。
+会议指出，习近平总书记在中央经济工作会议上的重要讲话，高屋建瓴、思想深邃、内涵丰富，对明年经济工作作出全面系统部署，明确">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">金融</span>
+    <span class="tm">12/16 20:37</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4384213.html" target="_blank" rel="noopener">北交所发声！全力维护市场平稳健康运行</a></h4>
+  <div class="body plain"><p>近日，全国股转公司（北交所）党委书记、董事长鲁颂宾主持召开党委（扩大）会议，深入学习领会中央经济工作会议精神，落实国务院常务会议和全国金融系统工作会议要求，按照中国证监会党委部署，研究贯彻落实工作。</p></div>
+  <span class="more" data-i="6">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="7" data-text="壹快评丨民航拟出充电宝乘机新规，如何兼顾安全与权益？ 近日，“3c认证的充电宝或许不能乘机”冲上微博热搜，引发网友热议：充电宝乘机规定为何频频调整？去年刚按照规定购买了符合3c认证要求的产品，转眼又可能面临新的乘机限制，消费者该如何应对？
+《中国民航局关于旅客携带充电宝乘机的规定（征求意见稿）》日前发布，拟对充电宝乘机要求进一步规范，包括产品认证、机上使用规则以及携带数量">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 20:11</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493766.html" target="_blank" rel="noopener">壹快评丨民航拟出充电宝乘机新规，如何兼顾安全与权益？</a></h4>
+  <div class="body plain"><p>近日，“3C认证的充电宝或许不能乘机”冲上微博热搜，引发网友热议：充电宝乘机规定为何频频调整？去年刚按照规定购买了符合3C认证要求的产品，转眼又可能面临新的乘机限制，消费者该如何应对？</p></div>
+  <span class="more" data-i="7">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="8" data-text="七部门：推动基层医生工资与县区公立医院同级别医师相衔接 为实现医疗强基，“十五五”期间，中国将多渠道壮大基层医务人员队伍，稳步提升村卫生室人员大专以上学历占比，并在加强基层人才能力培养的基础上强化激励保障。
+相关激励政策将兼顾在岗人员提质与新生力量引育：一方面，推动在岗村医提升学历层次；另一方面，用好编制，让更多农村订单定向免费医学生留在县域，同时鼓励银龄医务人员到基层服务">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 19:59</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493741.html" target="_blank" rel="noopener">七部门：推动基层医生工资与县区公立医院同级别医师相衔接</a></h4>
+  <div class="body plain"><p>为实现医疗强基，“十五五”期间，中国将多渠道壮大基层医务人员队伍，稳步提升村卫生室人员大专以上学历占比，并在加强基层人才能力培养的基础上强化激励保障。</p></div>
+  <span class="more" data-i="8">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="9" data-text="美债持仓升，资金却在跑！10月海外净卖出228亿美元 在美国政府债务规模持续攀升、美联储货币政策预期变化的背景下，海外投资者对美债的配置方向出现分化。
+美国财政部12月15日公布的国际资本流动（tic）报告显示，2026年10月，外国投资者持有的美国国债总额升至9.326万亿美元，较9月增加848亿美元，创6月以来新高。
+从主要持有经济体来看，日本结束此前连续减持，10月">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">金融</span>
+    <span class="tm">12/16 19:44</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4384159.html" target="_blank" rel="noopener">美债持仓升，资金却在跑！10月海外净卖出228亿美元</a></h4>
+  <div class="body plain"><p>在美国政府债务规模持续攀升、美联储货币政策预期变化的背景下，海外投资者对美债的配置方向出现分化。 美国财政部12月15日公布的国际资本流动（TIC）报告显示，2026年10月，</p></div>
+  <span class="more" data-i="9">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="10" data-text="申万宏源王胜：预计2027年资本市场政策脉络将从四方面展开 中央经济工作会议12月9日至10日在北京举行。申万宏源研究党委副书记、总经理、首席策略分析师王胜在接受中国证券报记者采访时表示，本次会议释放出稳字当头信号。近年来，党中央高度重视资本市场改革发展稳定，前一阶段的稳市场举措取得显著成就，互换便利和股票回购增持再贷款两项直达股市的货币政策工具逐步落地，上市公司分红力度不断提">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 18:31</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140982.html" target="_blank" rel="noopener">申万宏源王胜：预计2027年资本市场政策脉络将从四方面展开</a></h4>
+  <div class="body plain"><p>中央经济工作会议12月9日至10日在北京举行。申万宏源研究党委副书记、总经理、首席策略分析师王胜在接受中国证券报记者采访时表示，本次会议释放出稳字当头信号。</p></div>
+  <span class="more" data-i="10">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="11" data-text="高溢价频现 重点城市土地市场维持热度 近段时间以来，重点城市部分优质地块仍受到房企关注，并实现较高溢价。
+12月16日，武汉举行土地公开出让，成交9宗涉宅用地，收金32.80亿元，招商蛇口、中建壹品、光谷宜居等企业出手拿地。其中，位于光谷的p（2026）196号地块，4家企业激烈争抢，最终经过58轮竞价，湖北科投旗下的光谷宜居以8.96亿元竞得，溢价率达到">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">要闻</span>
+    <span class="tm">12/16 18:15</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4383842.html" target="_blank" rel="noopener">高溢价频现 重点城市土地市场维持热度</a></h4>
+  <div class="body plain"><p>近段时间以来，重点城市部分优质地块仍受到房企关注，并实现较高溢价。 12月16日，武汉举行土地公开出让，成交9宗涉宅用地，收金32.80亿元，招商蛇口、中建壹品、光谷宜居等企业出手拿地。</p></div>
+  <span class="more" data-i="11">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="12" data-text="中国证券业协会2027年校园招聘公告 中国证券业协会成立于1991年8月，是依据《中华人民共和国证券法》和《社会团体登记管理条例》，经国务院批准，在民政部登记的非营利性社会团体法人，是证券行业的自律性组织，接受中国证监会和民政部的业务指导和监督管理。30多年来，在中国证监会的监督指导下，协会认真贯彻《中国证券业协会章程》，团结和依靠全体会员，切实履行“自律">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">金融</span>
+    <span class="tm">12/16 17:52</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4383820.html" target="_blank" rel="noopener">中国证券业协会2027年校园招聘公告</a></h4>
+  <div class="body plain"><p>中国证券业协会成立于1991年8月，是依据《中华人民共和国证券法》和《社会团体登记管理条例》，经国务院批准，在民政部登记的非营利性社会团体法人，是证券行业的自律性组织，</p></div>
+  <span class="more" data-i="12">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="13" data-text="万联证券郦彬：a股中长期配置价值有望稳步提升 万联证券研究所所长郦彬近日表示，中央经济工作会议关于产业与改革的表述密度提高，改革清单更为具体，同时统筹发展和安全，资本市场稳市部署一脉相承，制度红利有望持续释放，市场风险偏好有望改善，a股中长期配置价值有望稳步提升。
+在推动经济转型发展与产业升级方面，郦彬表示，中央经济工作会议提出畅通“科技、产业、金融”循环，完善适">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 17:52</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140977.html" target="_blank" rel="noopener">万联证券郦彬：A股中长期配置价值有望稳步提升</a></h4>
+  <div class="body plain"><p>万联证券研究所所长郦彬近日表示，中央经济工作会议关于产业与改革的表述密度提高，改革清单更为具体，同时统筹发展和安全，资本市场稳市部署一脉相承，制度红利有望持续释放，市场风险偏好有望改善，</p></div>
+  <span class="more" data-i="13">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="14" data-text="黄金、白银，持续拉升 12月15日午间，现货黄金、白银持续拉升，现货黄金站上3700美元/盎司。截至北京时间13:10，现货黄金涨1.18%，报3707.32美元/盎司；现货白银价格涨1.75%，报42.642美元/盎司。
+消息面上，北京时间今晚21:30将公布美国生产者价格指数（ppi）。ppi反映上游通胀压力，零售销售体现消费韧性；若数">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/15 14:50</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140846.html" target="_blank" rel="noopener">黄金、白银，持续拉升</a></h4>
+  <div class="body plain"><p>12月15日午间，现货黄金、白银持续拉升，现货黄金站上3700美元/盎司。截至北京时间13:10，现货黄金涨1.18%，报3707.32美元/盎司；现货白银价格涨1.75%，报42.642美元/盎司。</p></div>
+  <span class="more" data-i="14">展开全文</span>
+</article><article class="card" data-cat="macro" data-i="15" data-text="corporate america to boost prices sharply again in 2027 us finance chiefs expect strong inflation pressures to persist despite federal reserve rate rises">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Home</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 12:30</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/7d6e8cc1-1af4-4a09-92fc-2bf763587b83?syn-25a6b1a6=1" target="_blank" rel="noopener">Corporate America to boost prices sharply again in 2027</a></h4>
+  <div class="body plain"><p>US finance chiefs expect strong inflation pressures to persist despite Federal Reserve rate rises</p></div>
+  <a class="more" href="https://www.ft.com/content/7d6e8cc1-1af4-4a09-92fc-2bf763587b83?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article>
+</section><section class="cat" id="cat-market">
+  <div class="cat-h"><span class="ic">◎</span>
+    <h3>市场与行情</h3><span class="n">14</span></div>
+  <article class="card" data-cat="market" data-i="16" data-text="【中证快报】12月16日中证投资资讯 规模扩张结构优化 大型医用设备市场迎政策红利
+国家卫生健康委印发《关于印发“十五五”大型医用设备配置的规划数量和标准的通知》。通知称，“十五五”期间，规划全国新增配置大型医用设备4009台，较“十四五”增长10%。其中甲类大型医用设备118台，乙类大型医用设备3891台。上述设备中，“腹腔内窥镜手术系统”与“常规放射治">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 22:30</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/141013.html" target="_blank" rel="noopener">【中证快报】12月16日中证投资资讯</a></h4>
+  <div class="body plain"><p>规模扩张结构优化 大型医用设备市场迎政策红利 国家卫生健康委印发《关于印发“十五五”大型医用设备配置的规划数量和标准的通知》。</p></div>
+  <span class="more" data-i="16">展开全文</span>
+</article><article class="card" data-cat="market" data-i="17" data-text="【一线观察】金价承压遇上金店关门潮，黄金的投资逻辑变了吗？ 近日，中国证券报·中证金牛座记者发现，在深圳的一个商场里，三年前开业的一家金店不知何时已离开，“店里人们俯身挑选玻璃柜里的金饰”的热闹场景也不复存在。
+记者梳理数据发现，这并非是个例。2026年三季度，中国黄金、周大福、周大生合计净减少超520家门店，平均每天净减少超5家门店。把时间拨回三年前，2023年三季度，金店扩">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 21:47</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/141006.html" target="_blank" rel="noopener">【一线观察】金价承压遇上金店关门潮，黄金的投资逻辑变了吗？</a></h4>
+  <div class="body plain"><p>近日，中国证券报·中证金牛座记者发现，在深圳的一个商场里，三年前开业的一家金店不知何时已离开，“店里人们俯身挑选玻璃柜里的金饰”的热闹场景也不复存在。 记者梳理数据发现，这并非是个例。</p></div>
+  <span class="more" data-i="17">展开全文</span>
+</article><article class="card" data-cat="market" data-i="18" data-text="从年初追涨到年底浮亏：“黄金牛”止步，投资者清点隐藏账本 2026年，黄金市场走过了一轮颇为曲折的行情。
+年初，国际金价不断刷新高点，黄金投资如火如荼。从金条、金豆到银行积存金，越来越多普通投资者开始将黄金纳入资产配置。
+但行情并未沿着单边上涨的方向持续演绎。进入下半年，金价在高位震荡，随后出现明显回撤。12月16日，伦敦金现盘中报3680.020美元/盎司，较年内高点回落超">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 21:25</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493922.html" target="_blank" rel="noopener">从年初追涨到年底浮亏：“黄金牛”止步，投资者清点隐藏账本</a></h4>
+  <div class="body plain"><p>2026年，黄金市场走过了一轮颇为曲折的行情。 年初，国际金价不断刷新高点，黄金投资如火如荼。从金条、金豆到银行积存金，越来越多普通投资者开始将黄金纳入资产配置。 但行情并未沿着单边上涨的方向持续演绎。</p></div>
+  <span class="more" data-i="18">展开全文</span>
+</article><article class="card" data-cat="market" data-i="19" data-text="流动性收缩向全球传导，美股ai信仰遭遇加息现实 当“ai信仰”遭遇“加息现实”，“闭眼买ai”的时代已经终结。
+当地时间12月15日，美国道琼斯指数与纳斯达克综合指数双双抹去年内全部涨幅，标普500仅剩不到1%的浮盈；而仅两个多月前，标普年内涨幅还高达14.2%。从英伟达较10月高点腰斩、市值蒸发近2.9万亿美元，到资金涌向美元与美债“抱团”，这轮由ai驱动的四年牛">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 21:23</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493910.html" target="_blank" rel="noopener">流动性收缩向全球传导，美股AI信仰遭遇加息现实</a></h4>
+  <div class="body plain"><p>当“AI信仰”遭遇“加息现实”，“闭眼买AI”的时代已经终结。 当地时间12月15日，美国道琼斯指数与纳斯达克综合指数双双抹去年内全部涨幅，标普500仅剩不到1%的浮盈；</p></div>
+  <span class="more" data-i="19">展开全文</span>
+</article><article class="card" data-cat="market" data-i="20" data-text="一边调仓腾挪一边深耕调研，机构年末筹码向何处集结 年末的a股，震荡是绕不开的关键词。一份份回购公告里的前十大流通股东名单，正成为观察年末基金经理动向最直接的窗口。cpo、高端装备、创新药等热门概念标的反复出现在变动名单里，有人加仓，有人减仓，也有人在同一条产业链上各走各路。
+震荡市下，分歧没有被消解，反而催生了更密集的调研。据第一财经统计，近一个月超1600家上市公司">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 20:55</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493849.html" target="_blank" rel="noopener">一边调仓腾挪一边深耕调研，机构年末筹码向何处集结</a></h4>
+  <div class="body plain"><p>年末的A股，震荡是绕不开的关键词。一份份回购公告里的前十大流通股东名单，正成为观察年末基金经理动向最直接的窗口。CPO、高端装备、创新药等热门概念标的反复出现在变动名单里，有人加仓，有人减仓，</p></div>
+  <span class="more" data-i="20">展开全文</span>
+</article><article class="card" data-cat="market" data-i="21" data-text="2026年千元股浮沉录：从5只同框到茅台独守，ai热度退潮 临近年末，a股千元股阵营的年度成绩单落定。截至12月16日收盘，全市场股价站上1000元的个股仅剩贵州茅台（600519.sh）一只，报1514.02元。
+而在半年前的6月中下旬，a股还呈现“一只两千元股加四只千元股”的罕见格局：茅台与寒武纪（688256.sh）、源杰科技（688498.sh）、联讯仪器（688808">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 20:51</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493844.html" target="_blank" rel="noopener">2026年千元股浮沉录：从5只同框到茅台独守，AI热度退潮</a></h4>
+  <div class="body plain"><p>临近年末，A股千元股阵营的年度成绩单落定。截至12月16日收盘，全市场股价站上1000元的个股仅剩贵州茅台（600519.SH）一只，报1514.02元。</p></div>
+  <span class="more" data-i="21">展开全文</span>
+</article><article class="card" data-cat="market" data-i="22" data-text="加强ipo逆周期调节：下半年受理骤降95%、终止审核增78% 加强ipo等逆周期调节，这在近两日沪深交易所先后召开的党委会议中均有提及。今年下半年a股市场震荡下行之下，ipo新增受理端明显降温，终止审核数量也大幅增加。
+12月15日，北交所新增受理了成都乘风流体科技集团股份有限公司的上市申请，这是今年下半年以来a股市场新增受理的第13单申请，也是12月份受理的第4单申请。而今年上">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 20:50</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493836.html" target="_blank" rel="noopener">加强IPO逆周期调节：下半年受理骤降95%、终止审核增78%</a></h4>
+  <div class="body plain"><p>加强IPO等逆周期调节，这在近两日沪深交易所先后召开的党委会议中均有提及。今年下半年A股市场震荡下行之下，IPO新增受理端明显降温，终止审核数量也大幅增加。</p></div>
+  <span class="more" data-i="22">展开全文</span>
+</article><article class="card" data-cat="market" data-i="23" data-text="瑞达期货：购买申港证券11.9351%股权完成交割 12月16日盘后，瑞达期货发布公告称，公司此前披露拟以自有资金5.89亿元购买申港证券合计11.9351%股权（对应5.15亿股股份），其中向arta global markets limited（裕承环球市场有限公司，简称“裕承环球”）购买8.1112%股权、向jt capital management limite">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 18:31</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140983.html" target="_blank" rel="noopener">瑞达期货：购买申港证券11.9351%股权完成交割</a></h4>
+  <div class="body plain"><p>12月16日盘后，瑞达期货发布公告称，公司此前披露拟以自有资金5.89亿元购买申港证券合计11.9351%股权（对应5.15亿股股份），其中向Arta Global Markets Limited（裕承环球市场有限公司，简称“裕承环球”）购买8.1112%股权、向JT Capital Management Limited（嘉泰新兴资本管理有限公司，简称“嘉泰资本”）购买3.8239%股权。近日，公司已按协议分别向裕承环球及嘉泰资本支付股权购买款，相关质押股份已解除质押，并收到申港证券出具的《股份证明书》，本次对外投资购买股权相关的资产交割工作已全部完成。</p></div>
+  <a class="more" href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140983.html" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="market" data-i="24" data-text="【涨停直击】碳酸锂期货走高，永杉锂业涨停 12月16日，锂矿概念表现活跃，永杉锂业涨停。
+消息面上，截至10:10，碳酸锂主力合约盘中涨幅超5%，报价超89000元/吨。
+此前，永杉锂业在2026年第三季度业绩说明会上表示，10月以来锂盐市场价格加速下探，碳酸锂期货跌破9万元/吨，短期行业呈现供给增量预期抬升、需求预期走弱的格局。公司锂盐产品售价随行就市，短期">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 11:05</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140939.html" target="_blank" rel="noopener">【涨停直击】碳酸锂期货走高，永杉锂业涨停</a></h4>
+  <div class="body plain"><p>12月16日，锂矿概念表现活跃，永杉锂业涨停。 消息面上，截至10:10，碳酸锂主力合约盘中涨幅超5%，报价超89000元/吨。</p></div>
+  <span class="more" data-i="24">展开全文</span>
+</article><article class="card" data-cat="market" data-i="25" data-text="【涨停直击】3分钟，下跌变涨停，封单超30万手 12月16日早盘，金圆股份直线拉升，股价从下跌0.84%到涨停仅用时3分钟，最新股价报3.93元/股，总市值30.56亿元。截至10:00，该股涨停板上封单超30万手。
+金圆股份主营环保业务和新能源材料业务。2026年第三季度，公司实现营业收入24.79亿元，同比下降3.04%；归母净利润1091.7万元，同比增长12">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 10:21</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140935.html" target="_blank" rel="noopener">【涨停直击】3分钟，下跌变涨停，封单超30万手</a></h4>
+  <div class="body plain"><p>12月16日早盘，金圆股份直线拉升，股价从下跌0.84%到涨停仅用时3分钟，最新股价报3.93元/股，总市值30.56亿元。截至10:00，该股涨停板上封单超30万手。 金圆股份主营环保业务和新能源材料业务。</p></div>
+  <span class="more" data-i="25">展开全文</span>
+</article><article class="card" data-cat="market" data-i="26" data-text="【涨停直击】4天4板！热电龙头再度涨停 12月16日，大连热电涨停，实现4连板。最新股价报8.21元/股，总市值33.22亿元。
+据新华社消息，国家能源局最新数据显示，12月15日，全国最大电力负荷达到14.53亿千瓦，今冬首次突破历史度冬极值。目前，全国各地电力供应平稳有序，燃料供应充足，电煤库存可用30天。
+今年12月以来，我国中东部迎来两轮寒潮，全国电">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 10:18</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140933.html" target="_blank" rel="noopener">【涨停直击】4天4板！热电龙头再度涨停</a></h4>
+  <div class="body plain"><p>12月16日，大连热电涨停，实现4连板。最新股价报8.21元/股，总市值33.22亿元。 据新华社消息，国家能源局最新数据显示，12月15日，全国最大电力负荷达到14.53亿千瓦，今冬首次突破历史度冬极值。</p></div>
+  <span class="more" data-i="26">展开全文</span>
+</article><article class="card" data-cat="market" data-i="27" data-text="altnet m&amp;a tests the uk’s willingness to move with the times in trying to protect competition, cma risks leaving the uk with a weaker broadband market and consumers worse off in the long run">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Companies</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 18:48</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/f37099fc-a8b5-44cc-a0bc-ae97367622f0?syn-25a6b1a6=1" target="_blank" rel="noopener">Altnet M&amp;A tests the UK’s willingness to move with the times</a></h4>
+  <div class="body plain"><p>In trying to protect competition, CMA risks leaving the UK with a weaker broadband market and consumers worse off in the long run</p></div>
+  <a class="more" href="https://www.ft.com/content/f37099fc-a8b5-44cc-a0bc-ae97367622f0?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="market" data-i="28" data-text="why nobody wants luxury stocks this christmas a madison avenue safari">
+  <div class="card-t">
+    <span class="src" style="background:#b8232f">The Economist 经济学人</span>
+    <span class="ch">Business</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 18:17</span>
+  </div>
+  <h4><a href="https://www.economist.com/business/2026/12/16/why-nobody-wants-luxury-stocks-this-christmas" target="_blank" rel="noopener">Why nobody wants luxury stocks this Christmas</a></h4>
+  <div class="body plain"><p>A Madison Avenue safari</p></div>
+  <a class="more" href="https://www.economist.com/business/2026/12/16/why-nobody-wants-luxury-stocks-this-christmas" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="market" data-i="29" data-text="iran steps up attacks on tankers around strait of hormuz to squeeze oil trade ships suffer one of the heaviest weeks of attacks since us and israel launched the latest war">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Home</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 16:36</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/4cd7dc53-ae26-4334-bc1f-3c11f7c075c6?syn-25a6b1a6=1" target="_blank" rel="noopener">Iran steps up attacks on tankers around Strait of Hormuz to squeeze oil trade</a></h4>
+  <div class="body plain"><p>Ships suffer one of the heaviest weeks of attacks since US and Israel launched the latest war</p></div>
+  <a class="more" href="https://www.ft.com/content/4cd7dc53-ae26-4334-bc1f-3c11f7c075c6?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article>
+</section><section class="cat" id="cat-company">
+  <div class="cat-h"><span class="ic">▣</span>
+    <h3>公司与产业</h3><span class="n">17</span></div>
+  <article class="card" data-cat="company" data-i="30" data-text="董事长、总裁齐出手！中国太保高管今年多次购入自家公司股票 中国太保股票连获公司高管增持。
+12月16日，中国太保副总裁、财务负责人苏罡通过二级市场买入2.6万股中国太保a股股票，每股成交均价31.32元。
+此前一天，12月15日，中国太保董事长傅帆从二级市场买入1万股中国太保h股股票，每股均价26.81港元。此次买入后，傅帆持有中国太保h股股票达到25.04万股，占中国太保h">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">金融</span>
+    <span class="tm">12/16 23:04</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4384370.html" target="_blank" rel="noopener">董事长、总裁齐出手！中国太保高管今年多次购入自家公司股票</a></h4>
+  <div class="body plain"><p>中国太保股票连获公司高管增持。 12月16日，中国太保副总裁、财务负责人苏罡通过二级市场买入2.6万股中国太保A股股票，每股成交均价31.32元。</p></div>
+  <span class="more" data-i="30">展开全文</span>
+</article><article class="card" data-cat="company" data-i="31" data-text="黄仁勋计划参加ces，英伟达盘前涨超1% 12月16日，第一财经记者从英伟达方面了解到，目前英伟达ceo黄仁勋有出席2027年1月在美国拉斯维加斯举办的ces（全球消费电子展）的计划。
+记者看到，英伟达关于ces 2027活动的介绍页面中，尚未出现黄仁勋参加活动的日程安排，具体的演讲者信息也尚未放出。
+但有市场消息称，黄仁勋将作为特别嘉宾出席ces，在当地时间">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 21:24</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493902.html" target="_blank" rel="noopener">黄仁勋计划参加CES，英伟达盘前涨超1%</a></h4>
+  <div class="body plain"><p>12月16日，第一财经记者从英伟达方面了解到，目前英伟达CEO黄仁勋有出席2027年1月在美国拉斯维加斯举办的CES（全球消费电子展）的计划。</p></div>
+  <span class="more" data-i="31">展开全文</span>
+</article><article class="card" data-cat="company" data-i="32" data-text="10月以来278家沪市公司合计实施现金分红超4143亿元 中国证券报·中证金牛座记者最新获悉，11月27日以来，沪市新增近80家次公司披露增持回购计划，合计金额上限超120亿元；约440家公司通过披露业绩情况、经营亮点、并购重组、研发进展等主动释放利好信号；58家沪市上市公司合计实施现金分红超1400亿元。首批9只主动etf平稳上市，运行良好、交投活跃。
+10月以来，沪市新增">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 21:01</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140996.html" target="_blank" rel="noopener">10月以来278家沪市公司合计实施现金分红超4143亿元</a></h4>
+  <div class="body plain"><p>中国证券报·中证金牛座记者最新获悉，11月27日以来，沪市新增近80家次公司披露增持回购计划，合计金额上限超120亿元；约440家公司通过披露业绩情况、经营亮点、并购重组、研发进展等主动释放利好信号；58家沪市上市公司合计实施现金分红超1400亿元。首批9只主动ETF平稳上市，运行良好、交投活跃。</p><p>10月以来，沪市新增330余家次公司披露增持回购计划，合计金额上限超650亿元；近1700家公司通过披露业绩情况、经营亮点、并购重组、研发进展等主动释放利好信号；278家沪市上市公司合计实施现金分红超4143亿元。</p></div>
+  <a class="more" href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140996.html" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="company" data-i="33" data-text="如何把经济增长转化为股市的上涨 自2016年以来，中国经济规模翻了一番，增加了约70万亿元，但中国股市表现未能充分匹配经济增长，沪深300指数（含股息）只增长了45.13%。与此同时，美国经济规模增加68%，而标普500指数（含股息）上涨了325.08%。
+2016~2025年，中国上市公司盈利并没有跟上gdp增长的步伐，净利润年化增长率比gdp增长">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 20:56</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493853.html" target="_blank" rel="noopener">如何把经济增长转化为股市的上涨</a></h4>
+  <div class="body plain"><p>自2016年以来，中国经济规模翻了一番，增加了约70万亿元，但中国股市表现未能充分匹配经济增长，沪深300指数（含股息）只增长了45.13%。</p></div>
+  <span class="more" data-i="33">展开全文</span>
+</article><article class="card" data-cat="company" data-i="34" data-text="字节、华为、阿里、腾讯鏖战智能座舱 汽车智能化进程的加速，让一众“大厂”看到了新赛道。
+12月16日，火山引擎发布了豆包智舱助手双擎版，将豆包大模型首次在车载端侧部署。火山引擎同日宣布，赛豆科技旗下汽车品牌aiva首款车型aiva me7成为豆包座舱助手双擎版的首搭车型。
+据悉，aiva me7的座舱，从一开始就以豆包为中心设计。用户跟豆包交流的互动窗口">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 20:03</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493758.html" target="_blank" rel="noopener">字节、华为、阿里、腾讯鏖战智能座舱</a></h4>
+  <div class="body plain"><p>汽车智能化进程的加速，让一众“大厂”看到了新赛道。 12月16日，火山引擎发布了豆包智舱助手双擎版，将豆包大模型首次在车载端侧部署。</p></div>
+  <span class="more" data-i="34">展开全文</span>
+</article><article class="card" data-cat="company" data-i="35" data-text="中融汇信期货：广东分公司、重庆营业部拟终止运营 12月15日，中融汇信期货有限公司发布公告称，根据公司战略规划和发展需要，公司广东分公司、重庆营业部拟于2026年12月21日终止运营。上述分支机构各项业务将由公司总部承接，终止运营后客户正常交易不受影响。公司将就终止事项向中国证券监督管理委员会相关派出机构备案，并依法办理工商注销登记、上缴《经营证券期货业务许可证》等">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 17:52</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140978.html" target="_blank" rel="noopener">中融汇信期货：广东分公司、重庆营业部拟终止运营</a></h4>
+  <div class="body plain"><p>12月15日，中融汇信期货有限公司发布公告称，根据公司战略规划和发展需要，公司广东分公司、重庆营业部拟于2026年12月21日终止运营。上述分支机构各项业务将由公司总部承接，终止运营后客户正常交易不受影响。</p></div>
+  <span class="more" data-i="35">展开全文</span>
+</article><article class="card" data-cat="company" data-i="36" data-text="上交所，最新发声：全力维护市场稳定运行 近日，上海证券交易所党委书记、理事长邱勇主持召开党委会议，深入学习中央经济工作会议精神，落实国务院常务会议和全国金融系统工作会议要求，传达学习证监会党委工作部署，研究贯彻落实举措。
+会议认为，习近平总书记在中央经济工作会议上的重要讲话，高屋建瓴、思想深邃、内涵丰富，系统阐述了抓好经济工作的一系列重大理论和实践问题，具有">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">要闻</span>
+    <span class="tm">12/16 15:36</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4383407.html" target="_blank" rel="noopener">上交所，最新发声：全力维护市场稳定运行</a></h4>
+  <div class="body plain"><p>近日，上海证券交易所党委书记、理事长邱勇主持召开党委会议，深入学习中央经济工作会议精神，落实国务院常务会议和全国金融系统工作会议要求，传达学习证监会党委工作部署，研究贯彻落实举措。</p></div>
+  <span class="more" data-i="36">展开全文</span>
+</article><article class="card" data-cat="company" data-i="37" data-text="【涨停直击】提示风险后再涨停，中旗新材6天4板 12月16日上午，中旗新材再度涨停，实现6天4板。最新股价报32.68元/股，总市值65.67亿元。
+中旗新材主营业务涵盖人造石英石装饰材料、高纯石英砂及石英硅晶新材料的研发、生产、销售与综合服务，主要产品为板材与台面，长期为全球厨卫品牌提供配套。
+值得一提的是，12月15日晚间，中旗新材发布股票交易异常波动的公告称，">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 11:30</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140942.html" target="_blank" rel="noopener">【涨停直击】提示风险后再涨停，中旗新材6天4板</a></h4>
+  <div class="body plain"><p>12月16日上午，中旗新材再度涨停，实现6天4板。最新股价报32.68元/股，总市值65.67亿元。 中旗新材主营业务涵盖人造石英石装饰材料、高纯石英砂及石英硅晶新材料的研发、生产、销售与综合服务，</p></div>
+  <span class="more" data-i="37">展开全文</span>
+</article><article class="card" data-cat="company" data-i="38" data-text="google agrees to allow schools to turn off ai features in $1bn us settlement deal with federal trade commission comes after claims company allowed access to its gemini ai chatbot without parental consent">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Companies</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 19:38</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/d5d6b14c-ba4d-4dc0-bdee-ff09e0190c2f?syn-25a6b1a6=1" target="_blank" rel="noopener">Google agrees to allow schools to turn off AI features in $1bn US settlement</a></h4>
+  <div class="body plain"><p>Deal with Federal Trade Commission comes after claims company allowed access to its Gemini AI chatbot without parental consent</p></div>
+  <a class="more" href="https://www.ft.com/content/d5d6b14c-ba4d-4dc0-bdee-ff09e0190c2f?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="company" data-i="39" data-text="nvidia nears $17bn chip sale to anthropic in wall street financing deal deal would be the first part of an agreement jensen huang inked with apollo global, blackstone, goldman sachs and others">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Companies</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 19:06</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/37126882-07b0-4905-be2b-3f07de47f34e?syn-25a6b1a6=1" target="_blank" rel="noopener">Nvidia nears $17bn chip sale to Anthropic in Wall Street financing deal</a></h4>
+  <div class="body plain"><p>Deal would be the first part of an agreement Jensen Huang inked with Apollo Global, Blackstone, Goldman Sachs and others</p></div>
+  <a class="more" href="https://www.ft.com/content/37126882-07b0-4905-be2b-3f07de47f34e?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="company" data-i="40" data-text="openai’s skydive hailed as new breakthrough in consumer ai early users praise voice-activated tool to control computers, but also raise questions about privacy and token requirements">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Companies</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 18:57</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/0f622af3-811c-43b8-98d8-1443c6174a9e?syn-25a6b1a6=1" target="_blank" rel="noopener">OpenAI’s Skydive hailed as new breakthrough in consumer AI</a></h4>
+  <div class="body plain"><p>Early users praise voice-activated tool to control computers, but also raise questions about privacy and token requirements</p></div>
+  <a class="more" href="https://www.ft.com/content/0f622af3-811c-43b8-98d8-1443c6174a9e?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="company" data-i="41" data-text="us charges two former whsmith executives with fraud justice department declines to charge uk retailer itself after it self-disclosed accounting irregularities">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Companies</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 18:55</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/c4ccbdbe-a84f-413b-8675-b0ecddb9ab9a?syn-25a6b1a6=1" target="_blank" rel="noopener">US charges two former WHSmith executives with fraud</a></h4>
+  <div class="body plain"><p>Justice department declines to charge UK retailer itself after it self-disclosed accounting irregularities</p></div>
+  <a class="more" href="https://www.ft.com/content/c4ccbdbe-a84f-413b-8675-b0ecddb9ab9a?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="company" data-i="42" data-text="top fed official warns of threat to financial stability from ai boom michelle bowman, vice-chair for supervision, warns equities could tumble if returns on tech investments fall short">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Home</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 16:29</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/23ab4256-96d2-4321-b0ef-de661412e14e?syn-25a6b1a6=1" target="_blank" rel="noopener">Top Fed official warns of threat to financial stability from AI boom</a></h4>
+  <div class="body plain"><p>Michelle Bowman, vice-chair for supervision, warns equities could tumble if returns on tech investments fall short</p></div>
+  <a class="more" href="https://www.ft.com/content/23ab4256-96d2-4321-b0ef-de661412e14e?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="company" data-i="43" data-text="howard lutnick: trump’s hard-charging dealmaker in the hot seat over nvidia commerce secretary to face lawmakers over how he allowed advanced ai chips to reach chinese buyers">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Home</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 11:02</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/7113f4f7-7e41-493f-be6a-20a53878bc6b?syn-25a6b1a6=1" target="_blank" rel="noopener">Howard Lutnick: Trump’s hard-charging dealmaker in the hot seat over Nvidia</a></h4>
+  <div class="body plain"><p>Commerce secretary to face lawmakers over how he allowed advanced AI chips to reach Chinese buyers</p></div>
+  <a class="more" href="https://www.ft.com/content/7113f4f7-7e41-493f-be6a-20a53878bc6b?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="company" data-i="44" data-text="treasury curve flattens, but economic message remains unclear - reuters treasury curve flattens, but economic message remains unclear reuters">
+  <div class="card-t">
+    <span class="src" style="background:#e07b00">Reuters 路透</span>
+    <span class="ch">Top</span>
+    <span class="tm">12/16 06:03</span>
+  </div>
+  <h4><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNQlV2MzF5eXdnV1ZsSkxWR0liN0loUEFGN1VsUUJBM01nWHZkRlFTcVJ6cXhRMUpRcUJXSHAzdzBuTWlqQ1VRUEdLSnUyakhwSGhKcU5ZZmRjbnB3QjJVNll0VXlYNlYyLTVKNnVQUDU0bmdZUURIRFU5VGRxTVZuMFNOcjVsVmdIajZuRHJMbFhJUUZPZm1KalV6QXFPaGpxamNv?oc=5" target="_blank" rel="noopener">Treasury curve flattens, but economic message remains unclear - Reuters</a></h4>
+  <div class="body plain"><p>Treasury curve flattens, but economic message remains unclear Reuters</p></div>
+  <a class="more" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNQlV2MzF5eXdnV1ZsSkxWR0liN0loUEFGN1VsUUJBM01nWHZkRlFTcVJ6cXhRMUpRcUJXSHAzdzBuTWlqQ1VRUEdLSnUyakhwSGhKcU5ZZmRjbnB3QjJVNll0VXlYNlYyLTVKNnVQUDU0bmdZUURIRFU5VGRxTVZuMFNOcjVsVmdIajZuRHJMbFhJUUZPZm1KalV6QXFPaGpxamNv?oc=5" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="company" data-i="45" data-text="taipei mayor calls for less confrontation with china at shanghai forum - reuters taipei mayor calls for less confrontation with china at shanghai forum reuters">
+  <div class="card-t">
+    <span class="src" style="background:#e07b00">Reuters 路透</span>
+    <span class="ch">Top</span>
+    <span class="tm">12/16 04:32</span>
+  </div>
+  <h4><a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOYXZMNVZjcG9RdVl5d2ZReHliaTU4QWZ6bFp0Umk1dlVjRXZCTTFpOEhwVXRXYmdEX1V6YVVvLXp3eXRtSjBNNjZsd0RjVHRVUThULUd0QjFXd1FsbFNVWTFaRDJSOW4tN2U2RGdQVDBiaXlsV1luZE01SGhwaXhwNEdTM2N2N0xldXVMMTY1alFfMk9ERnpVVWFxc0tXaEhfaDREcU1UcXpNWm5zNUVaRg?oc=5" target="_blank" rel="noopener">Taipei mayor calls for less confrontation with China at Shanghai forum - Reuters</a></h4>
+  <div class="body plain"><p>Taipei mayor calls for less confrontation with China at Shanghai forum Reuters</p></div>
+  <a class="more" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOYXZMNVZjcG9RdVl5d2ZReHliaTU4QWZ6bFp0Umk1dlVjRXZCTTFpOEhwVXRXYmdEX1V6YVVvLXp3eXRtSjBNNjZsd0RjVHRVUThULUd0QjFXd1FsbFNVWTFaRDJSOW4tN2U2RGdQVDBiaXlsV1luZE01SGhwaXhwNEdTM2N2N0xldXVMMTY1alFfMk9ERnpVVWFxc0tXaEhfaDREcU1UcXpNWm5zNUVaRg?oc=5" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="company" data-i="46" data-text="is oracle betting the house on openai? investors worry about larry ellison’s expensive push into cloud computing">
+  <div class="card-t">
+    <span class="src" style="background:#b8232f">The Economist 经济学人</span>
+    <span class="ch">Business</span><span class="pw">付费墙</span>
+    <span class="tm">12/15 04:23</span>
+  </div>
+  <h4><a href="https://www.economist.com/business/2026/12/15/is-oracle-betting-the-house-on-openai" target="_blank" rel="noopener">Is Oracle betting the house on OpenAI?</a></h4>
+  <div class="body plain"><p>Investors worry about Larry Ellison’s expensive push into cloud computing</p></div>
+  <a class="more" href="https://www.economist.com/business/2026/12/15/is-oracle-betting-the-house-on-openai" target="_blank" rel="noopener">阅读原文 →</a>
+</article>
+</section><section class="cat" id="cat-finance">
+  <div class="cat-h"><span class="ic">◇</span>
+    <h3>金融机构</h3><span class="n">5</span></div>
+  <article class="card" data-cat="finance" data-i="47" data-text="中基协：深入推进公募基金改革，加快推进一流投资机构建设 中国证券投资基金业协会官方网站12月16日消息，中国证券投资基金业协会近日在北京、上海召开多场行业形势分析座谈会。 与会代表一致认为，党中央、国务院高度重视资本市场改革发展稳定工作，从经济发展大局的高度统筹部署资本市场稳市机制，坚持逆周期调节和改革攻坚两手抓，着力促进资本市场平稳健康发展，为2027年资本市场和基金行业">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 22:08</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/141012.html" target="_blank" rel="noopener">中基协：深入推进公募基金改革，加快推进一流投资机构建设</a></h4>
+  <div class="body plain"><p>中国证券投资基金业协会官方网站12月16日消息，中国证券投资基金业协会近日在北京、上海召开多场行业形势分析座谈会。 与会代表一致认为，党中央、国务院高度重视资本市场改革发展稳定工作，</p></div>
+  <span class="more" data-i="47">展开全文</span>
+</article><article class="card" data-cat="finance" data-i="48" data-text="前11个月我国职工医保费收入同比增长6.9% 新华社北京12月16日电（记者刘开雄）国家税务总局12月16日发布数据显示，今年前11个月，我国职工基本医疗保险缴费收入2.22万亿元，同比增长6.9%；职工缴费人数达2.75亿人，同比增长1.6%。
+今年以来，税务部门会同相关部门推出了灵活就业人员和新生儿参保缴费集成办理、申报缴费提醒、个人缴费记录线上查询等7项民生">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">要闻</span>
+    <span class="tm">12/16 14:16</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4383326.html" target="_blank" rel="noopener">前11个月我国职工医保费收入同比增长6.9%</a></h4>
+  <div class="body plain"><p>新华社北京12月16日电（记者刘开雄）国家税务总局12月16日发布数据显示，今年前11个月，我国职工基本医疗保险缴费收入2.22万亿元，同比增长6.9%；职工缴费人数达2.75亿人，同比增长1.6%。</p></div>
+  <span class="more" data-i="48">展开全文</span>
+</article><article class="card" data-cat="finance" data-i="49" data-text="智能体加速进入银行业 业界建言以本体破解“可信”难题 日前，“智能体时代下银行业的破局与重构”闭门研讨会暨《破局大模型：本体论重塑智能金融》图书发布活动在人民日报社上海分社举行。与会嘉宾指出，大模型单点应用存在事实幻觉、数据壁垒等问题，核心业务应用仍相对有限；统一金融语义的本体建设，正成为银行智能体走向可信的关键一步。
+中国人民大学国际金融学院院长宋科指出，“破局”旨在解">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">要闻</span>
+    <span class="tm">12/16 13:38</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4383259.html" target="_blank" rel="noopener">智能体加速进入银行业 业界建言以本体破解“可信”难题</a></h4>
+  <div class="body plain"><p>日前，“智能体时代下银行业的破局与重构”闭门研讨会暨《破局大模型：本体论重塑智能金融》图书发布活动在人民日报社上海分社举行。</p></div>
+  <span class="more" data-i="49">展开全文</span>
+</article><article class="card" data-cat="finance" data-i="50" data-text="空缺近一年半 徽商银行新“掌门”就位 在原董事长严琛于2025年7月辞任后，徽商银行空缺近17个月的董事长职位迎来了接任人选。
+12月14日，徽商银行公告称，公司董事会当日审议通过，选举孔庆龙为第四届董事会董事长，任职资格尚需银行业监管机构核准，核准前由孔庆龙代为履行董事长职责。
+简历显示，孔庆龙现年50岁，系中国人民大学经济学博士。2023年1月，孔庆龙">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">金融</span>
+    <span class="tm">12/16 06:58</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4382699.html" target="_blank" rel="noopener">空缺近一年半 徽商银行新“掌门”就位</a></h4>
+  <div class="body plain"><p>在原董事长严琛于2025年7月辞任后，徽商银行空缺近17个月的董事长职位迎来了接任人选。 12月14日，徽商银行公告称，公司董事会当日审议通过，选举孔庆龙为第四届董事会董事长，任职资格尚需银行业监管机构核准，</p></div>
+  <span class="more" data-i="50">展开全文</span>
+</article><article class="card" data-cat="finance" data-i="51" data-text="全域市级统一法人改革再落地 贵州农信系统“1+9”两级架构成型 贵州农信系统市（州）级统一法人农商行组建工作迎来收官。
+12月14日，贵州金融监管局披露，贵州安顺农商行、铜仁农商行、黔南农商行、遵义农商行同时于12月8日获批开业。同日，上述4个市（州）合计53家原法人机构获批解散。
+在此之前，毕节农商行、六盘水农商行、黔西南农商行已均于8月上旬获批开业，黔东南农商行于11月上旬获批">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">金融</span>
+    <span class="tm">12/16 06:58</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4382698.html" target="_blank" rel="noopener">全域市级统一法人改革再落地 贵州农信系统“1+9”两级架构成型</a></h4>
+  <div class="body plain"><p>贵州农信系统市（州）级统一法人农商行组建工作迎来收官。 12月14日，贵州金融监管局披露，贵州安顺农商行、铜仁农商行、黔南农商行、遵义农商行同时于12月8日获批开业。</p></div>
+  <span class="more" data-i="51">展开全文</span>
+</article>
+</section><section class="cat" id="cat-regulation">
+  <div class="cat-h"><span class="ic">⚖</span>
+    <h3>监管与合规</h3><span class="n">3</span></div>
+  <article class="card" data-cat="regulation" data-i="52" data-text="收盘价首次低于1元！st华谊提示退市风险 st华谊12月16日晚间公告，12月16日，公司股票收盘价为0.85元/股，首次出现股票收盘价低于1元的情形。根据《深圳证券交易所创业板股票上市规则》相关规定，上市公司首次出现股票收盘价格低于1元情形的，应当在次一交易日披露公司股票可能被终止上市的风险提示公告。请广大投资者理性投资，注意风险。
+公告称，根据《深圳证券交">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/16 21:47</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/141008.html" target="_blank" rel="noopener">收盘价首次低于1元！ST华谊提示退市风险</a></h4>
+  <div class="body plain"><p>ST华谊12月16日晚间公告，12月16日，公司股票收盘价为0.85元/股，首次出现股票收盘价低于1元的情形。根据《深圳证券交易所创业板股票上市规则》相关规定，上市公司首次出现股票收盘价格低于1元情形的，</p></div>
+  <span class="more" data-i="52">展开全文</span>
+</article><article class="card" data-cat="regulation" data-i="53" data-text="香港交易所与香港金管局推出衍生产品收市后交易时段数码支付方案 12月15日，香港交易所与香港金融管理局（以下简称香港金管局）宣布，已成功推出新的数码支付方案，让结算参与者可在衍生产品收市后交易时段存入预缴按金。
+据悉，新方案采用“数码港元”，让合资格的香港期货结算有限公司结算参与者可在一般银行营业时间以外，于收市后交易时段支付预缴按金，以便更灵活地管理按资本额厘定的持仓限额使用情">
+  <div class="card-t">
+    <span class="src" style="background:#1f6fb2">中国证券报</span>
+    <span class="ch">首页</span>
+    <span class="tm">12/15 19:32</span>
+  </div>
+  <h4><a href="https://jnzstatic.cs.com.cn/zzb/htmlInfo/140883.html" target="_blank" rel="noopener">香港交易所与香港金管局推出衍生产品收市后交易时段数码支付方案</a></h4>
+  <div class="body plain"><p>12月15日，香港交易所与香港金融管理局（以下简称香港金管局）宣布，已成功推出新的数码支付方案，让结算参与者可在衍生产品收市后交易时段存入预缴按金。</p></div>
+  <span class="more" data-i="53">展开全文</span>
+</article><article class="card" data-cat="regulation" data-i="54" data-text="us extends $5bn loan to geothermal group with ties to energy secretary fervo has struggled on wall street since listing in may despite early backing from chris wright’s former company">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Companies</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 19:38</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/616c28ce-1be7-4025-b94b-0d6db58806f3?syn-25a6b1a6=1" target="_blank" rel="noopener">US extends $5bn loan to geothermal group with ties to energy secretary</a></h4>
+  <div class="body plain"><p>Fervo has struggled on Wall Street since listing in May despite early backing from Chris Wright’s former company</p></div>
+  <a class="more" href="https://www.ft.com/content/616c28ce-1be7-4025-b94b-0d6db58806f3?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article>
+</section><section class="cat" id="cat-global">
+  <div class="cat-h"><span class="ic">⊕</span>
+    <h3>国际视野</h3><span class="n">8</span></div>
+  <article class="card" data-cat="global" data-i="55" data-text="欧洲将发展自主载人航天能力 拟送宇航员上太空 新华社罗马12月15日电（记者杨骏）欧洲航天局成员国15日在意大利罗马举行2026年中期部长级会议，通过了关于促进欧洲太空探索的决议，授权欧航局发展欧洲自主载人航天能力，为未来由欧洲把自己的宇航员送入太空铺路，并推进月球和火星探测任务。
+欧航局局长约瑟夫·阿施巴赫尔说，各国部长授权欧航局发展欧洲自主太空探索能力，这是一">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">要闻</span>
+    <span class="tm">12/16 14:44</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4383358.html" target="_blank" rel="noopener">欧洲将发展自主载人航天能力 拟送宇航员上太空</a></h4>
+  <div class="body plain"><p>新华社罗马12月15日电（记者杨骏）欧洲航天局成员国15日在意大利罗马举行2026年中期部长级会议，通过了关于促进欧洲太空探索的决议，授权欧航局发展欧洲自主载人航天能力，</p></div>
+  <span class="more" data-i="55">展开全文</span>
+</article><article class="card" data-cat="global" data-i="56" data-text="习近平出席美国总统特朗普举行的晚宴 新华社美国迈阿密12月15日电 （记者李忠发 韩墨）当地时间12月15日晚，国家主席习近平在迈阿密多拉尔庄园应邀出席美国总统特朗普举行的晚宴，两国元首就中美关系及共同关心的问题深入交换意见，达成重要共识。
+习近平感谢特朗普总统热情友好接待，祝贺二十国集团峰会取得成功。习近平指出，今年是中美关系历史性、标志性的一年。我同">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">要闻</span>
+    <span class="tm">12/16 13:23</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4383254.html" target="_blank" rel="noopener">习近平出席美国总统特朗普举行的晚宴</a></h4>
+  <div class="body plain"><p>新华社美国迈阿密12月15日电 （记者李忠发 韩墨）当地时间12月15日晚，国家主席习近平在迈阿密多拉尔庄园应邀出席美国总统特朗普举行的晚宴，两国元首就中美关系及共同关心的问题深入交换意见，达成重要共识。</p></div>
+  <span class="more" data-i="56">展开全文</span>
+</article><article class="card" data-cat="global" data-i="57" data-text="how the grinch stole china’s consumer spending a crackdown on fun is hurting the economy">
+  <div class="card-t">
+    <span class="src" style="background:#b8232f">The Economist 经济学人</span>
+    <span class="ch">Finance &amp; economics</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 15:57</span>
+  </div>
+  <h4><a href="https://www.economist.com/finance-and-economics/2026/12/16/how-the-grinch-stole-chinas-consumer-spending" target="_blank" rel="noopener">How the Grinch stole China’s consumer spending</a></h4>
+  <div class="body plain"><p>A crackdown on fun is hurting the economy</p></div>
+  <a class="more" href="https://www.economist.com/finance-and-economics/2026/12/16/how-the-grinch-stole-chinas-consumer-spending" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="global" data-i="58" data-text="alleged conman inserted himself into us-iran talks discredited fbi informant gaurav srivastava has used us treasury contacts to present himself as a channel between washington and tehran">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Home</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 14:58</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/219b5814-aafc-4874-9586-4adc6dd5df82?syn-25a6b1a6=1" target="_blank" rel="noopener">Alleged conman inserted himself into US-Iran talks</a></h4>
+  <div class="body plain"><p>Discredited FBI informant Gaurav Srivastava has used US Treasury contacts to present himself as a channel between Washington and Tehran</p></div>
+  <a class="more" href="https://www.ft.com/content/219b5814-aafc-4874-9586-4adc6dd5df82?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="global" data-i="59" data-text="why strongmen are so weak abroad domestic power has not translated into the external kind for donald trump and others">
+  <div class="card-t">
+    <span class="src" style="background:#a0284a">FT 金融时报</span>
+    <span class="ch">Home</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 13:24</span>
+  </div>
+  <h4><a href="https://www.ft.com/content/b8e5a35f-b590-455f-b623-422c037384d9?syn-25a6b1a6=1" target="_blank" rel="noopener">Why strongmen are so weak abroad</a></h4>
+  <div class="body plain"><p>Domestic power has not translated into the external kind for Donald Trump and others</p></div>
+  <a class="more" href="https://www.ft.com/content/b8e5a35f-b590-455f-b623-422c037384d9?syn-25a6b1a6=1" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="global" data-i="60" data-text="china enters 2027 with upper hand as us trade tensions rumble on - reuters china enters 2027 with upper hand as us trade tensions rumble on reuters">
+  <div class="card-t">
+    <span class="src" style="background:#e07b00">Reuters 路透</span>
+    <span class="ch">Top</span>
+    <span class="tm">12/16 07:05</span>
+  </div>
+  <h4><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUHdFVG9ram1mLVBaOVQ2b1RBd2g4YkRLSFR6VzhNMklHU1gzSXBneVl3Q19jWS1ISUFnSXNfTzFqWG1iME9yS0h4WDBYZUVLYVhIbHFzTmhrei0xX0VSWjdVV1M4NHNNcy1EUVM1a0FTUm8tSDBKZWExSGdmU3B4M3NUM3FsQkJjRVNQME56NzVUc0JsZUp4QlMzbGNHd1dVV3ZZYy11NXFFdw?oc=5" target="_blank" rel="noopener">China enters 2027 with upper hand as US trade tensions rumble on - Reuters</a></h4>
+  <div class="body plain"><p>China enters 2027 with upper hand as US trade tensions rumble on Reuters</p></div>
+  <a class="more" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNUHdFVG9ram1mLVBaOVQ2b1RBd2g4YkRLSFR6VzhNMklHU1gzSXBneVl3Q19jWS1ISUFnSXNfTzFqWG1iME9yS0h4WDBYZUVLYVhIbHFzTmhrei0xX0VSWjdVV1M4NHNNcy1EUVM1a0FTUm8tSDBKZWExSGdmU3B4M3NUM3FsQkJjRVNQME56NzVUc0JsZUp4QlMzbGNHd1dVV3ZZYy11NXFFdw?oc=5" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="global" data-i="61" data-text="disney world and the paradox at the heart of america’s economy the park also offers a lesson in price discrimination (and a lot of fun)">
+  <div class="card-t">
+    <span class="src" style="background:#b8232f">The Economist 经济学人</span>
+    <span class="ch">Business</span><span class="pw">付费墙</span>
+    <span class="tm">12/15 22:06</span>
+  </div>
+  <h4><a href="https://www.economist.com/business/2026/12/15/disney-world-and-the-paradox-at-the-heart-of-americas-economy" target="_blank" rel="noopener">Disney World and the paradox at the heart of America’s economy</a></h4>
+  <div class="body plain"><p>The park also offers a lesson in price discrimination (and a lot of fun)</p></div>
+  <a class="more" href="https://www.economist.com/business/2026/12/15/disney-world-and-the-paradox-at-the-heart-of-americas-economy" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="global" data-i="62" data-text="europe’s banks measure up to america’s better than you might think their wall st envy is misplaced">
+  <div class="card-t">
+    <span class="src" style="background:#b8232f">The Economist 经济学人</span>
+    <span class="ch">Finance &amp; economics</span><span class="pw">付费墙</span>
+    <span class="tm">12/15 19:20</span>
+  </div>
+  <h4><a href="https://www.economist.com/finance-and-economics/2026/12/15/europes-banks-measure-up-to-americas-better-than-you-might-think" target="_blank" rel="noopener">Europe’s banks measure up to America’s better than you might think</a></h4>
+  <div class="body plain"><p>Their Wall St envy is misplaced</p></div>
+  <a class="more" href="https://www.economist.com/finance-and-economics/2026/12/15/europes-banks-measure-up-to-americas-better-than-you-might-think" target="_blank" rel="noopener">阅读原文 →</a>
+</article>
+</section><section class="cat" id="cat-tech">
+  <div class="cat-h"><span class="ic">◆</span>
+    <h3>科技前沿</h3><span class="n">1</span></div>
+  <article class="card" data-cat="tech" data-i="63" data-text="股市生态关乎经济转型能否突破表层调整 经济范式切换的本质，是价值体系、资产体系、财富体系的协同重塑。依托实物资产抵押、存量信用派生、规模扩张堆砌搭建的原有运行逻辑，仅适配产能复制、流程固化、收益可预期的工业化发展阶段，难以承载技术迭代提速、创新收益不确定、价值兑现周期拉长的全新经济演化特征。
+矛盾环锁，则范式难迁。经济体系内部，逐步沉积三组彼此咬合、相互强">
+  <div class="card-t">
+    <span class="src" style="background:#0f8a7d">第一财经</span>
+    <span class="ch">新闻</span>
+    <span class="tm">12/16 20:56</span>
+  </div>
+  <h4><a href="https://www.yicai.com/news/103493856.html" target="_blank" rel="noopener">股市生态关乎经济转型能否突破表层调整</a></h4>
+  <div class="body plain"><p>经济范式切换的本质，是价值体系、资产体系、财富体系的协同重塑。依托实物资产抵押、存量信用派生、规模扩张堆砌搭建的原有运行逻辑，仅适配产能复制、流程固化、收益可预期的工业化发展阶段，</p></div>
+  <span class="more" data-i="63">展开全文</span>
+</article>
+</section><section class="cat" id="cat-other">
+  <div class="cat-h"><span class="ic">▪</span>
+    <h3>其他</h3><span class="n">8</span></div>
+  <article class="card" data-cat="other" data-i="64" data-text="长春大冬会迎倒计时30天 志愿者“小冰凌”整装出发 新华社长春12月16日电（记者李典、黄雨寒）16日，长春2027第33届世界大学生冬季运动会（以下简称“长春大冬会”）迎来30天倒计时。在长春大冬会志愿者誓师大会暨出征仪式上，志愿者代表庄严宣誓，以青春之名许下服务承诺，迎接即将到来的冰雪盛会。
+据悉，本届赛会志愿者共17100人，赛事侧志愿者8100名，城市侧志愿者9">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">要闻</span>
+    <span class="tm">12/16 15:20</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4383384.html" target="_blank" rel="noopener">长春大冬会迎倒计时30天 志愿者“小冰凌”整装出发</a></h4>
+  <div class="body plain"><p>新华社长春12月16日电（记者李典、黄雨寒）16日，长春2027第33届世界大学生冬季运动会（以下简称“长春大冬会”）迎来30天倒计时。</p></div>
+  <span class="more" data-i="64">展开全文</span>
+</article><article class="card" data-cat="other" data-i="65" data-text="我国设置三所医院为国家高原病医学中心 新华社北京12月16日电（记者彭韵佳）记者12月16日从国家卫生健康委获悉，为进一步完善国家高原病防治体系，提高高原病领域医疗卫生服务能力，四川大学华西医院、西藏自治区人民医院、青海省人民医院设置为国家高原病医学中心。
+根据要求，各国家高原病医学中心要建立紧密有效的协同工作机制，立足实际发挥多学科和人才综合优势、高原现">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">要闻</span>
+    <span class="tm">12/16 14:24</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4383329.html" target="_blank" rel="noopener">我国设置三所医院为国家高原病医学中心</a></h4>
+  <div class="body plain"><p>新华社北京12月16日电（记者彭韵佳）记者12月16日从国家卫生健康委获悉，为进一步完善国家高原病防治体系，提高高原病领域医疗卫生服务能力，四川大学华西医院、西藏自治区人民医院、青海省人民医院设置为国家高原病医学中心。</p><p>根据要求，各国家高原病医学中心要建立紧密有效的协同工作机制，立足实际发挥多学科和人才综合优势、高原现场优势，加强辐射带动和创新引领，不断健全高原病防治体系，提升高原地区卫生健康服务水平和人民群众健康素养。</p></div>
+  <a class="more" href="https://www.stcn.com/article/detail/4383329.html" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="other" data-i="66" data-text="我国将提升极端天气监测预警能力 新华社北京12月16日电（记者黄垚）2027年我国将聚焦安全前沿，积极应对超强厄尔尼诺影响，提升极端天气监测预警能力，健全以气象预警为先导的应急联动机制，筑牢气象防灾减灾第一道防线。
+这是记者在16日举行的全国气象工作会议上获悉的。中国气象局局长陈振林在会上介绍，2026年气象部门试点开展新一代短临预警业务体系建设，强">
+  <div class="card-t">
+    <span class="src" style="background:#c0392b">证券时报</span>
+    <span class="ch">要闻</span>
+    <span class="tm">12/16 14:23</span>
+  </div>
+  <h4><a href="https://www.stcn.com/article/detail/4383328.html" target="_blank" rel="noopener">我国将提升极端天气监测预警能力</a></h4>
+  <div class="body plain"><p>新华社北京12月16日电（记者黄垚）2027年我国将聚焦安全前沿，积极应对超强厄尔尼诺影响，提升极端天气监测预警能力，健全以气象预警为先导的应急联动机制，筑牢气象防灾减灾第一道防线。</p></div>
+  <span class="more" data-i="66">展开全文</span>
+</article><article class="card" data-cat="other" data-i="67" data-text="the economist pro newsletter: a world of suffering from continually updated encryption kenn cukier, our deputy executive editor, on the race between cryptographers and hackers">
+  <div class="card-t">
+    <span class="src" style="background:#b8232f">The Economist 经济学人</span>
+    <span class="ch">Business</span><span class="pw">付费墙</span>
+    <span class="tm">12/16 18:04</span>
+  </div>
+  <h4><a href="https://www.economist.com/business/2026/12/16/the-economist-pro-newsletter-a-world-of-suffering-from-continually-updated-encryption" target="_blank" rel="noopener">The Economist Pro newsletter: A world of suffering from continually updated encryption</a></h4>
+  <div class="body plain"><p>Kenn Cukier, our deputy executive editor, on the race between cryptographers and hackers</p></div>
+  <a class="more" href="https://www.economist.com/business/2026/12/16/the-economist-pro-newsletter-a-world-of-suffering-from-continually-updated-encryption" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="other" data-i="68" data-text="eu's starlink rival to offer alternative to starshield, eutelsat ceo says - reuters eu's starlink rival to offer alternative to starshield, eutelsat ceo says reuters">
+  <div class="card-t">
+    <span class="src" style="background:#e07b00">Reuters 路透</span>
+    <span class="ch">Top</span>
+    <span class="tm">12/16 06:36</span>
+  </div>
+  <h4><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxObVgzVVpEb2h5QTVYeTc2TDduU1Z0U1F3Z2tvcmg4LVNEcjZ1REtYVHNkUU81VjhXMDh0STBvTUlvU21nTHByLVNmLU9yQVNEc2RXeFVsTVRWSHlGb1RyUHhOamhNdG54LWVneFVOWWtMX3ZzWk1KTnd3ZXBsQWV3cFlSMVRGSnozN2lzWnIzdTZCMFdEdmpJbHF5bGYxRHpadGRaVWxiQVRfeEp1NjIxRG1Sd1gyYlljWk1fZGl2dktWQQ?oc=5" target="_blank" rel="noopener">EU's Starlink rival to offer alternative to Starshield, Eutelsat CEO says - Reuters</a></h4>
+  <div class="body plain"><p>EU's Starlink rival to offer alternative to Starshield, Eutelsat CEO says Reuters</p></div>
+  <a class="more" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxObVgzVVpEb2h5QTVYeTc2TDduU1Z0U1F3Z2tvcmg4LVNEcjZ1REtYVHNkUU81VjhXMDh0STBvTUlvU21nTHByLVNmLU9yQVNEc2RXeFVsTVRWSHlGb1RyUHhOamhNdG54LWVneFVOWWtMX3ZzWk1KTnd3ZXBsQWV3cFlSMVRGSnozN2lzWnIzdTZCMFdEdmpJbHF5bGYxRHpadGRaVWxiQVRfeEp1NjIxRG1Sd1gyYlljWk1fZGl2dktWQQ?oc=5" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="other" data-i="69" data-text="australia's woolworths delays online shopping restart until 2027 after cyberattacks - reuters australia's woolworths delays online shopping restart until 2027 after cyberattacks reuters">
+  <div class="card-t">
+    <span class="src" style="background:#e07b00">Reuters 路透</span>
+    <span class="ch">Top</span>
+    <span class="tm">12/16 06:27</span>
+  </div>
+  <h4><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQS0xMbmM4bHdiOU9oR0NnS3lYdVJnZzRoVjZMazhyZzJNRVd4UFRkak5LRl9zcGxGeUltMFV5ZHlaYUpBdWV2bWNCTE1KNVJZeEhsWTlnUTE2VmVvbWxXaXBUMFdOTHhDYzg4M2liRktIRTVsWXBmZ1Fsb0M5QkI4N3M2RGhpeTNVTXhyaTdBUDQ5WjRQcjFoWEJtYXdocTUtT29rNkJac3RMWGFtRmNiQUdVTFFxZkU5cFpSU0pIZzVOdw?oc=5" target="_blank" rel="noopener">Australia's Woolworths delays online shopping restart until 2027 after cyberattacks - Reuters</a></h4>
+  <div class="body plain"><p>Australia's Woolworths delays online shopping restart until 2027 after cyberattacks Reuters</p></div>
+  <a class="more" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQS0xMbmM4bHdiOU9oR0NnS3lYdVJnZzRoVjZMazhyZzJNRVd4UFRkak5LRl9zcGxGeUltMFV5ZHlaYUpBdWV2bWNCTE1KNVJZeEhsWTlnUTE2VmVvbWxXaXBUMFdOTHhDYzg4M2liRktIRTVsWXBmZ1Fsb0M5QkI4N3M2RGhpeTNVTXhyaTdBUDQ5WjRQcjFoWEJtYXdocTUtT29rNkJac3RMWGFtRmNiQUdVTFFxZkU5cFpSU0pIZzVOdw?oc=5" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="other" data-i="70" data-text="how a 'low-wage trap' feeds anger in protest-hit france - reuters how a 'low-wage trap' feeds anger in protest-hit france reuters">
+  <div class="card-t">
+    <span class="src" style="background:#e07b00">Reuters 路透</span>
+    <span class="ch">Top</span>
+    <span class="tm">12/16 05:51</span>
+  </div>
+  <h4><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmxWYUVNWUZ3Y19aTFBiSVZBREh5cUVKT0hzUkI4WkJhQnh1eExncnp5Tm5POW40N1kzR3RfbjlRcEVZVWVYRzRGbXdtRVJkendfWGRmN1hucGdrZ19DS05jcm9TandMZTRHVmdab0Zwa1FpQ19VSmllR0NWVHNCZ0tZMlNaTDdObnFsREU1ZDRJMGV2TGo0d0M0MTNpUHl0LXRsb09xYmVweGM?oc=5" target="_blank" rel="noopener">How a 'low-wage trap' feeds anger in protest-hit France - Reuters</a></h4>
+  <div class="body plain"><p>How a 'low-wage trap' feeds anger in protest-hit France Reuters</p></div>
+  <a class="more" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRmxWYUVNWUZ3Y19aTFBiSVZBREh5cUVKT0hzUkI4WkJhQnh1eExncnp5Tm5POW40N1kzR3RfbjlRcEVZVWVYRzRGbXdtRVJkendfWGRmN1hucGdrZ19DS05jcm9TandMZTRHVmdab0Zwa1FpQ19VSmllR0NWVHNCZ0tZMlNaTDdObnFsREU1ZDRJMGV2TGo0d0M0MTNpUHl0LXRsb09xYmVweGM?oc=5" target="_blank" rel="noopener">阅读原文 →</a>
+</article><article class="card" data-cat="other" data-i="71" data-text="the era of internet anonymity is over online unmasking will change how people surf—and how companies track them">
+  <div class="card-t">
+    <span class="src" style="background:#b8232f">The Economist 经济学人</span>
+    <span class="ch">Business</span><span class="pw">付费墙</span>
+    <span class="tm">12/14 19:11</span>
+  </div>
+  <h4><a href="https://www.economist.com/business/2026/12/14/the-era-of-internet-anonymity-is-over" target="_blank" rel="noopener">The era of internet anonymity is over</a></h4>
+  <div class="body plain"><p>Online unmasking will change how people surf—and how companies track them</p></div>
+  <a class="more" href="https://www.economist.com/business/2026/12/14/the-era-of-internet-anonymity-is-over" target="_blank" rel="noopener">阅读原文 →</a>
+</article>
+</section>
+
+<footer>
+  数据来源：第一财经 15 · 中国证券报 16 · 证券时报 16 · FT 金融时报 12 · The Economist 经济学人 7 · Reuters 路透 6<br>
+  国内三家（证券时报 / 中国证券报 / 第一财经）为正文全文；Reuters、FT、经济学人经 RSS 代理获取标题与摘要，原文需订阅或访问原站。<br>
+  生成于 2026-12-17 04:13:16 +0800 · 内容版权归原媒体所有。
+</footer>
+</div>
+<nav class="nav">
+  <a href="../index.html" class="on"><b>▤</b>今日</a>
+  <a href="#cat-macro"><b>◈</b>分类</a>
+  <a href="#q" onclick="document.getElementById('q').focus()"><b>⌕</b>搜索</a>
+  <a href="../magazine.html"><b>▦</b>杂志</a>
+  <a href="../archive.html"><b>☰</b>往期</a>
+</nav>
+<script>
+(function(){
+  var q=document.getElementById('q'), chips=[].slice.call(document.querySelectorAll('.chip'));
+  var cards=[].slice.call(document.querySelectorAll('.card')), cats=[].slice.call(document.querySelectorAll('.cat'));
+  var state={text:'', cat:'all'};
+
+  function apply(){
+    cards.forEach(function(c){
+      var t=c.dataset.text, cat=c.dataset.cat;
+      var okT=!state.text||t.indexOf(state.text)>-1;
+      var okC=state.cat==='all'||cat===state.cat;
+      c.style.display=(okT&&okC)?'':'none';
+    });
+    cats.forEach(function(s){
+      var vis=s.querySelectorAll('.card:not([style*="display: none"])').length;
+      s.style.display=vis?'':'none';
+    });
+  }
+  if(q) q.addEventListener('input',function(){ state.text=q.value.trim().toLowerCase(); apply(); });
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('on')});
+      ch.classList.add('on'); state.cat=ch.dataset.cat; apply();
+      if(state.cat!=='all'){
+        var el=document.getElementById('cat-'+state.cat);
+        if(el) window.scrollTo({top:el.offsetTop-92,behavior:'smooth'});
+      }
+    });
+  });
+  // ---- 正文按需加载 ----
+  // 每篇文章的全文是独立小文件（约 3KB），不再拉当天 229KB 的整包。
+  // 手机上取整包很容易因为网络抖动整次失败，小文件 + 重试才稳。
+  var DAY='2026-12-17', BASE='../', _cache={};
+  function getJSON(url,tries){
+    tries=tries||0;
+    return fetch(url)
+      .then(function(r){
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json();
+      })
+      .catch(function(err){
+        if(tries>=2) throw err;
+        return new Promise(function(res){ setTimeout(res, 500*(tries+1)); })
+          .then(function(){ return getJSON(url,tries+1); });
+      });
+  }
+  function loadFull(i){
+    if(_cache[i]) return Promise.resolve(_cache[i]);
+    return getJSON(BASE+'full/'+DAY+'/'+i+'.json')
+      .then(function(j){
+        if(!j||typeof j.c!=='string'||!j.c) throw new Error('empty');
+        _cache[i]=j.c; return j.c;
+      });
+  }
+  function fill(body,text){
+    body.innerHTML='';
+    String(text||'').split(/\n+/).forEach(function(t){
+      t=t.trim(); if(!t) return;
+      var el=document.createElement('p'); el.textContent=t; body.appendChild(el);
+    });
+  }
+  document.addEventListener('click',function(e){
+    var m=e.target.closest('.more[data-i]'); if(!m) return;
+    var card=m.closest('.card'), body=card.querySelector('.body'), i=+m.dataset.i;
+    // 收起：把正文换回摘要。
+    // 注意不能只靠 CSS —— 列表页的 .body.plain 为了不被裁剪设了 max-height:none，
+    // 去掉 .open 不会收起来，必须把内容换回去，否则点了完全没反应。
+    if(card.classList.contains('open')){
+      card.classList.remove('open');
+      m.textContent='展开全文';
+      if(card._sum!=null) body.innerHTML=card._sum;
+      return;
+    }
+    // 已经取过全文：直接从内存换回来，不再走网络
+    if(card._full!=null){
+      body.innerHTML=card._full;
+      card.classList.add('open');
+      m.textContent='收起全文';
+      return;
+    }
+    m.style.borderColor=''; m.style.color=''; m.textContent='加载中…';
+    loadFull(i).then(function(text){
+      card._sum=body.innerHTML;     // 先把摘要存下来，收起时还原
+      fill(body,text);
+      card._full=body.innerHTML;    // 全文也存一份，二次展开不再请求
+      card.classList.add('open');
+      m.textContent='收起全文';
+      var t=card.querySelector('h4');
+      card.dataset.text=((t?t.textContent:'')+' '+text).toLowerCase();
+    }).catch(function(err){
+      m.style.borderColor='rgba(224,74,74,.6)';
+      m.style.color='#e04a4a';
+      m.textContent='正文没取到，点此重试';
+      // 兜底：至少让用户能跳到原文，别彻底堵死
+      var link=card.querySelector('h4 a');
+      if(link&&!card.querySelector('.fallback')){
+        var fb=document.createElement('a');
+        fb.className='fallback';
+        fb.href=link.href; fb.target='_blank'; fb.rel='noopener';
+        fb.textContent='→ 直接看原文';
+        fb.style.cssText='display:inline-block;margin-left:10px;font-size:12.5px;color:var(--fg3)';
+        m.parentNode.insertBefore(fb, m.nextSibling);
+      }
+      if(!navigator.onLine) m.textContent='没有网络，点此重试';
+      card.dataset.err=(err&&err.message)||'';
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var BID = "5a49a5bd9934", BASE = "../";
+  var params = new URLSearchParams(location.search);
+  // 已经带着版本参数来过一次，就不再自动跳，避免网络抖动时反复刷新
+  var tried = params.get('v');
+
+  var bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);'
+    + 'bottom:calc(72px + env(safe-area-inset-bottom));z-index:99;display:none;'
+    + 'align-items:center;gap:10px;padding:10px 8px 10px 18px;border-radius:999px;'
+    + 'background:#d4a54a;color:#0e1116;font-size:14px;font-weight:700;'
+    + 'box-shadow:0 8px 28px rgba(0,0,0,.4);white-space:nowrap';
+  bar.innerHTML = '<span>有新内容</span>'
+    + '<button style="border:0;border-radius:999px;padding:6px 14px;font-size:13px;'
+    + 'font-weight:700;background:#0e1116;color:#f0c674">刷新</button>';
+  document.body.appendChild(bar);
+
+  function hardReload(){
+    if (window.caches && caches.keys) {
+      caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); });
+    }
+    var u = new URL(location.href);
+    u.searchParams.set('v', Date.now());
+    location.replace(u.toString());
+  }
+  bar.querySelector('button').addEventListener('click', hardReload);
+
+  var btn = document.getElementById('fd-reload');
+  if (btn) btn.addEventListener('click', hardReload);
+
+  // 页面上的日期和服务端给的日期对不上，就明说，别让人以为是最新的
+  function staleCheck(j){
+    try{
+      if (document.getElementById('fd-stale')) return;
+      var tz = 'Asia/Shanghai';
+      var today = new Date().toLocaleDateString('sv-SE', { timeZone: tz });
+      var hh = parseInt(new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour12: false }), 10);
+      if (!j.date || j.date >= today || hh < 9) return;
+      var d = document.createElement('div');
+      d.id = 'fd-stale';
+      d.style.cssText = 'margin:14px 0 0;padding:11px 14px;border-radius:12px;'
+        + 'background:rgba(224,74,74,.12);border:1px solid rgba(224,74,74,.45);'
+        + 'color:#e04a4a;font-size:13px;line-height:1.6';
+      d.textContent = '这份是 ' + j.date + ' 的数据，今天（' + today + '）的还没生成。采集任务可能已经停了。';
+      var hd = document.querySelector('header');
+      if (hd && hd.parentNode) hd.parentNode.insertBefore(d, hd.nextSibling);
+    }catch(e){}
+  }
+
+  var busy = false;
+  function check(){
+    if (busy) return;
+    busy = true;
+    fetch(BASE + 'health.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!j) return;
+        staleCheck(j);
+        if (!j.build_id || j.build_id === BID) return;
+        // 页面比服务端旧：先自动带版本参数重载一次，多数情况直接就拿到新版了
+        if (!tried) {
+          var u = new URL(location.href);
+          u.searchParams.set('v', j.build_id);
+          location.replace(u.toString());
+          return;
+        }
+        bar.style.display = 'flex';
+      })
+      .catch(function(){})
+      .then(function(){ busy = false; });
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) check();
+  });
+  window.addEventListener('pageshow', function(ev){
+    if (ev.persisted) check();
+  });
+  setInterval(check, 120000);
+  check();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register(BASE + 'sw.js').then(function(reg){
+      reg.update().catch(function(){});
+    }).catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
