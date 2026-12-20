@@ -1,9 +1,9 @@
 {
- "build_id": "f71660de5554",
+ "build_id": "d5f6d5a40ec5",
  "date": "2026-12-20",
- "generated_at": "2026-12-20 12:15:05 +0800",
- "latest_published": "2026-12-20 12:07",
- "fresh_today": 10,
+ "generated_at": "2026-12-20 15:45:11 +0800",
+ "latest_published": "2026-12-20 15:26",
+ "fresh_today": 18,
  "total": 72,
  "stale": false,
  "per_source": {
@@ -14,5 +14,5 @@
   "economist": 7,
   "reuters": 6
  },
- "checked_at": "2026-12-20 12:15:05 +0800"
+ "checked_at": "2026-12-20 15:45:11 +0800"
 }
