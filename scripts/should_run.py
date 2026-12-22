@@ -50,6 +50,15 @@ def main():
         out(run=True, magazine=True, reason="workflow_dispatch 强制全量")
         return 0
 
+    # 早间时段（07:30–09:00）无条件刷新一次。
+    # 凌晨那几班 cron 往往什么都没采到（夜里没新稿），如果早上这班也被
+    # 3 小时闸门挡掉，用户打开看到的就是昨天那版。这条规则写死在闸门里，
+    # 不依赖外部触发的参数——之前用 workflow_dispatch 的 inputs.force 传参，
+    # 在定时链路上会丢，改脚本默认值也不稳。
+    if (now.hour, now.minute) >= (7, 30) and now.hour < 9:
+        out(run=True, magazine=False, reason="早间时段强制刷新（07:30–09:00）")
+        return 0
+
     day_json = os.path.join(DATA, f"{today}.json")
     if not os.path.exists(day_json):
         out(run=True, magazine=now.weekday() == 2, reason=f"缺少 {today}.json")
