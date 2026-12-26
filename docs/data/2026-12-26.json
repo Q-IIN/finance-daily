@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "generated_at": "2026-12-26 01:13:05 +0800",
+ "generated_at": "2026-12-26 08:17:45 +0800",
  "timezone": "Asia/Shanghai",
  "total": 72,
  "per_source": {
@@ -324,6 +324,22 @@
    "id": "2c556da2c5d4a5c9"
   },
   {
+   "source_id": "ft",
+   "source": "FT 金融时报",
+   "lang": "en",
+   "channel": "Home",
+   "title": "Gold to recover in 2027 after savage year-end sell-off, say Wall Street banks",
+   "url": "https://www.ft.com/content/785df7b2-734c-4cba-85da-c88e57dade7d?syn-25a6b1a6=1",
+   "published": "2026-12-25 14:00",
+   "content": "Easing US monetary policy along with continued demand from central banks and ETFs are likely to drive prices higher",
+   "chars": 115,
+   "fulltext": false,
+   "paywalled": true,
+   "category": "market",
+   "category_label": "市场与行情",
+   "id": "d3238837770ecddd"
+  },
+  {
    "source_id": "reuters",
    "source": "Reuters 路透",
    "lang": "en",
@@ -587,6 +603,22 @@
    "source": "FT 金融时报",
    "lang": "en",
    "channel": "Home",
+   "title": "US chip controls would cause ‘massive shocks’ to supply chains, warns China",
+   "url": "https://www.ft.com/content/a1c420b6-a0a0-48f5-8b28-5b22ade35aa2?syn-25a6b1a6=1",
+   "published": "2026-12-25 18:18",
+   "content": "Beijing’s commerce ministry responds to Donald Trump’s decision to sign curbs despite trade truce",
+   "chars": 97,
+   "fulltext": false,
+   "paywalled": true,
+   "category": "company",
+   "category_label": "公司与产业",
+   "id": "2926725a9a1155c8"
+  },
+  {
+   "source_id": "ft",
+   "source": "FT 金融时报",
+   "lang": "en",
+   "channel": "Home",
    "title": "Amazon opens door to AI shopping assistants despite ad revenue threat",
    "url": "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191?syn-25a6b1a6=1",
    "published": "2026-12-25 11:00",
@@ -629,22 +661,6 @@
    "category": "company",
    "category_label": "公司与产业",
    "id": "0886e72a941e3fea"
-  },
-  {
-   "source_id": "ft",
-   "source": "FT 金融时报",
-   "lang": "en",
-   "channel": "Home",
-   "title": "Wine investors toast gains after three years in the red",
-   "url": "https://www.ft.com/content/2d1b119a-1bb0-496f-bd37-99b7246084e0?syn-25a6b1a6=1",
-   "published": "2026-12-25 05:00",
-   "content": "Michael Burry’s endorsement helps restore confidence in market for vintage champagne and burgundy",
-   "chars": 97,
-   "fulltext": false,
-   "paywalled": true,
-   "category": "company",
-   "category_label": "公司与产业",
-   "id": "3a012cd346667f3e"
   },
   {
    "source_id": "ft",
@@ -699,6 +715,22 @@
    "source": "FT 金融时报",
    "lang": "en",
    "channel": "Companies",
+   "title": "Wine investors toast gains after three years in the red",
+   "url": "https://www.ft.com/content/2d1b119a-1bb0-496f-bd37-99b7246084e0?syn-25a6b1a6=1",
+   "published": "2026-12-25 05:00",
+   "content": "Michael Burry’s endorsement helps restore confidence in market for vintage champagne and burgundy",
+   "chars": 97,
+   "fulltext": false,
+   "paywalled": true,
+   "category": "company",
+   "category_label": "公司与产业",
+   "id": "3a012cd346667f3e"
+  },
+  {
+   "source_id": "ft",
+   "source": "FT 金融时报",
+   "lang": "en",
+   "channel": "Companies",
    "title": "Energy-importing countries paid $680bn extra for fuel in 2026",
    "url": "https://www.ft.com/content/b86bd5f9-5c82-4830-8ddb-cb3d2fc12723?syn-25a6b1a6=1",
    "published": "2026-12-25 05:00",
@@ -709,22 +741,6 @@
    "category": "company",
    "category_label": "公司与产业",
    "id": "d268ab34ee238b69"
-  },
-  {
-   "source_id": "ft",
-   "source": "FT 金融时报",
-   "lang": "en",
-   "channel": "Companies",
-   "title": "Can the Bible teach AI right from wrong?",
-   "url": "https://www.ft.com/content/d3135a3f-b574-4f3e-8936-469bf7c6c26a?syn-25a6b1a6=1",
-   "published": "2026-12-25 05:00",
-   "content": "Religious AI researchers believe instilling models with a Christian ethos will help prevent harmful actions",
-   "chars": 107,
-   "fulltext": false,
-   "paywalled": true,
-   "category": "company",
-   "category_label": "公司与产业",
-   "id": "0646f06d9c160d08"
   },
   {
    "source_id": "economist",
@@ -1001,22 +1017,6 @@
    "category": "other",
    "category_label": "其他",
    "id": "3a4a92057dc62a79"
-  },
-  {
-   "source_id": "ft",
-   "source": "FT 金融时报",
-   "lang": "en",
-   "channel": "Home",
-   "title": "Suite spot: how 5-star hotels are bucking luxury downturn",
-   "url": "https://www.ft.com/content/3dbeb85c-6d1f-43d0-bca5-5f2704f2e2ab?syn-25a6b1a6=1",
-   "published": "2026-12-25 05:00",
-   "content": "Prices at world’s most opulent destinations soar even as high-end fashion labels struggle with weaker demand",
-   "chars": 108,
-   "fulltext": false,
-   "paywalled": true,
-   "category": "other",
-   "category_label": "其他",
-   "id": "be777a1d5f520475"
   },
   {
    "source_id": "reuters",
