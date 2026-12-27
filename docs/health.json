@@ -1,9 +1,9 @@
 {
- "build_id": "2d15ee9f83c3",
+ "build_id": "3a8c2237546e",
  "date": "2026-12-27",
- "generated_at": "2026-12-27 08:16:54 +0800",
- "latest_published": "2026-12-27 08:00",
- "fresh_today": 1,
+ "generated_at": "2026-12-27 12:14:25 +0800",
+ "latest_published": "2026-12-27 11:00",
+ "fresh_today": 11,
  "total": 71,
  "stale": false,
  "per_source": {
@@ -14,5 +14,5 @@
   "ft": 12,
   "economist": 12
  },
- "checked_at": "2026-12-27 08:16:54 +0800"
+ "checked_at": "2026-12-27 12:14:25 +0800"
 }
